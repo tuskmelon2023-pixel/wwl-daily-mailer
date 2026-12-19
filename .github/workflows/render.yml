@@ -1,0 +1,84 @@
+name: Render daily carousel and mailer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "jobs/**/ready.txt"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date folder under jobs/ (YYYY-MM-DD)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Work out which date to build
+        id: day
+        run: |
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            DAY="${{ github.event.inputs.date }}"
+          else
+            DAY=$(git diff --name-only HEAD~1 HEAD | grep -E '^jobs/[0-9]{4}-[0-9]{2}-[0-9]{2}/ready.txt$' | sort | tail -1 | cut -d/ -f2)
+          fi
+          if [ -z "$DAY" ] || [ ! -d "jobs/$DAY" ]; then echo "No job folder found"; exit 1; fi
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+          echo "Building $DAY"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pillow numpy
+
+      - name: Render carousel slides and PDF
+        run: |
+          DAY=${{ steps.day.outputs.day }}
+          python build_carousel.py "jobs/$DAY/carousel.json" --images-dir "jobs/$DAY" --logo wwl_white.png --out "docs/$DAY/carousel"
+
+      - name: Build mailer
+        run: python build_mailer.py ${{ steps.day.outputs.day }}
+
+      - name: Write manifest
+        run: |
+          DAY=${{ steps.day.outputs.day }}
+          BASE="https://tuskmelon2023-pixel.github.io/wwl-daily-mailer/$DAY"
+          python - "$DAY" "$BASE" <<'EOF'
+          import json, os, sys
+          day, base = sys.argv[1], sys.argv[2]
+          slides = sorted(f for f in os.listdir(f"docs/{day}/carousel") if f.startswith("Slide_"))
+          manifest = {
+              "date": day,
+              "mailer_html": f"{base}/mailer.html",
+              "pdf": f"{base}/carousel/WWL_Daily_Logistics_News_Carousel.pdf",
+              "slides": [f"{base}/carousel/{s}" for s in slides],
+              "commit": os.environ.get("GITHUB_SHA", ""),
+          }
+          json.dump(manifest, open(f"docs/{day}/manifest.json", "w"), indent=2)
+          print(json.dumps(manifest, indent=2))
+          EOF
+
+      - name: Commit outputs
+        run: |
+          git config user.name "wwl-render-bot"
+          git config user.email "wwl-render-bot@users.noreply.github.com"
+          git add docs
+          git commit -m "Render ${{ steps.day.outputs.day }}" || echo "Nothing to commit"
+          git pull --rebase origin main
+          git push origin main
