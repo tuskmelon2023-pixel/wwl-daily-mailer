@@ -184,15 +184,15 @@ cr = http("Zoho: create campaign", "POST", "https://campaigns.zoho.in/api/v1.1/c
 link(fl, cr)
 ck = code("Check campaign created", js("check_campaign.js"))
 link(cr, ck)
-sc = http("Zoho: schedule for 9:00 AM IST", "POST", "https://campaigns.zoho.in/api/v1.1/sendcampaign",
+sc = http("Zoho: schedule send (9:00 AM IST)", "POST", "https://campaigns.zoho.in/api/v1.1/sendcampaign",
           auth="zoho", query={
               "resfmt": "JSON",
               "isschedule": "true",
               "campaignkey": "={{ $json.campaignKey }}",
-              "scheduleDate": "={{ $('Config').first().json.dateMDY }}",
-              "scheduleHour": "9",
-              "scheduleMinute": "00",
-              "am_pm": "am",
+              "scheduleDate": "={{ $json.scheduleDate }}",
+              "scheduleHour": "={{ $json.scheduleHour }}",
+              "scheduleMinute": "={{ $json.scheduleMinute }}",
+              "am_pm": "={{ $json.am_pm }}",
               "sendingTZ": "Asia/Kolkata",
           })
 link(ck, sc)

@@ -2,7 +2,7 @@
  "name": "WWL Wowiz Daily - carousel + mailer",
  "nodes": [
   {
-   "id": "f093f9fd-96e3-46b2-962e-e65de6573171",
+   "id": "19bc42ff-f9e4-40fd-b29e-5dcdf00cf0d5",
    "name": "Weekdays 6 AM IST",
    "type": "n8n-nodes-base.scheduleTrigger",
    "typeVersion": 1.2,
@@ -22,7 +22,7 @@
    }
   },
   {
-   "id": "49229024-f7ea-46de-9bca-a9da27da43a7",
+   "id": "36855528-6d4f-42a2-9613-783c0232f7d3",
    "name": "Run manually (test)",
    "type": "n8n-nodes-base.manualTrigger",
    "typeVersion": 1,
@@ -33,7 +33,7 @@
    "parameters": {}
   },
   {
-   "id": "8fc1959b-6625-44e9-abfe-3a397be8f6c2",
+   "id": "b80ee256-03a8-411f-807c-7e751433d937",
    "name": "Config",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -42,11 +42,11 @@
     300
    ],
    "parameters": {
-    "jsCode": "// Run date in India time, plus the fixed settings for the whole workflow.\nconst ist = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));\nconst pad = n => String(n).padStart(2, '0');\nconst y = ist.getFullYear(), m = ist.getMonth() + 1, d = ist.getDate();\nconst months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];\nconst day = ist.getDay();\nlet manual = false;\ntry { manual = $('Run manually (test)').isExecuted; } catch (e) {}\nif (!manual && (day === 0 || day === 6)) throw new Error('Skipped: not a run day (weekend)');\n\nreturn [{ json: {\n  date: `${y}-${pad(m)}-${pad(d)}`,\n  dateDMY: `${pad(d)}-${pad(m)}-${y}`,\n  dateMDY: `${pad(m)}/${pad(d)}/${y}`,\n  subjectDate: `${pad(d)} ${months[m - 1]}'${String(y).slice(2)}`,\n  runStartedAt: new Date().toISOString(),\n  repo: 'tuskmelon2023-pixel/wwl-daily-mailer',\n  pagesBase: 'https://tuskmelon2023-pixel.github.io/wwl-daily-mailer',\n  zohoListName: 'Test- Tuskmelon',\n  model: 'claude-sonnet-5-5',\n  // Only these sites may be used as sources. Edit this list to add or remove trusted sites.\n  trustedDomains: [\n    'drewry.co.uk','xeneta.com','freightos.com','worldacd.com','iata.org','bimco.org','unctad.org','wto.org','imo.org',\n    'theloadstar.com','lloydslist.com','joc.com','splash247.com','seatrade-maritime.com','container-news.com',\n    'freightwaves.com','aircargonews.net','stattimes.com','maritimegateway.com','reuters.com',\n    'maersk.com','cma-cgm.com','msc.com','hapag-lloyd.com','one-line.com','evergreen-line.com','zim.com',\n    'portofrotterdam.com','portoflosangeles.org','polb.com','mpa.gov.sg','dpworld.com','psa-international.com',\n    'transnet.net','pancanal.com','suezcanal.gov.eg',\n    'pib.gov.in','dgft.gov.in','cbic.gov.in','shipmin.gov.in','commerce.gov.in','indianrailways.gov.in',\n    'jnport.gov.in','chennaiport.gov.in','concorindia.co.in','adaniports.com','dfccil.com',\n    'thehindubusinessline.com','economictimes.indiatimes.com','business-standard.com','livemint.com'\n  ],\n} }];\n"
+    "jsCode": "// Run date in India time, plus the fixed settings for the whole workflow.\nconst ist = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));\nconst pad = n => String(n).padStart(2, '0');\nconst y = ist.getFullYear(), m = ist.getMonth() + 1, d = ist.getDate();\nconst months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];\nconst day = ist.getDay();\nlet manual = false;\ntry { manual = $('Run manually (test)').isExecuted; } catch (e) {}\nif (!manual && (day === 0 || day === 6)) throw new Error('Skipped: not a run day (weekend)');\n\nreturn [{ json: {\n  date: `${y}-${pad(m)}-${pad(d)}`,\n  dateDMY: `${pad(d)}-${pad(m)}-${y}`,\n  dateMDY: `${pad(m)}/${pad(d)}/${y}`,\n  subjectDate: `${pad(d)} ${months[m - 1]}'${String(y).slice(2)}`,\n  runStartedAt: new Date().toISOString(),\n  manual,\n  repo: 'tuskmelon2023-pixel/wwl-daily-mailer',\n  pagesBase: 'https://tuskmelon2023-pixel.github.io/wwl-daily-mailer',\n  zohoListName: 'Test- Tuskmelon',\n  model: 'claude-sonnet-5-5',\n  // Only these sites may be used as sources. Edit this list to add or remove trusted sites.\n  trustedDomains: [\n    'drewry.co.uk','xeneta.com','freightos.com','worldacd.com','iata.org','bimco.org','unctad.org','wto.org','imo.org',\n    'theloadstar.com','lloydslist.com','joc.com','splash247.com','seatrade-maritime.com','container-news.com',\n    'freightwaves.com','aircargonews.net','stattimes.com','maritimegateway.com','reuters.com',\n    'maersk.com','cma-cgm.com','msc.com','hapag-lloyd.com','one-line.com','evergreen-line.com','zim.com',\n    'portofrotterdam.com','portoflosangeles.org','polb.com','mpa.gov.sg','dpworld.com','psa-international.com',\n    'transnet.net','pancanal.com','suezcanal.gov.eg',\n    'pib.gov.in','dgft.gov.in','cbic.gov.in','shipmin.gov.in','commerce.gov.in','indianrailways.gov.in',\n    'jnport.gov.in','chennaiport.gov.in','concorindia.co.in','adaniports.com','dfccil.com',\n    'thehindubusinessline.com','economictimes.indiatimes.com','business-standard.com','livemint.com'\n  ],\n} }];\n"
    }
   },
   {
-   "id": "8fe8a53c-4cf4-4d74-9d36-cf783c96063b",
+   "id": "2b454851-2438-4997-bde8-009fcb64f773",
    "name": "Read rotation logs",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -86,7 +86,7 @@
    }
   },
   {
-   "id": "9207e2e5-4d38-4141-af07-ee5f2a974456",
+   "id": "caf2aaf7-bb0f-4a37-9c0c-3c59db7c4815",
    "name": "Build research request",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -99,7 +99,7 @@
    }
   },
   {
-   "id": "daa449e3-6b74-4253-98f4-461dcf825d1a",
+   "id": "5cfc7dd0-f2ff-4504-ac80-984ddc309701",
    "name": "Research (Claude + trusted-site search)",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -139,7 +139,7 @@
    "waitBetweenTries": 5000
   },
   {
-   "id": "633d3735-5e63-4f88-8cc8-c47665e6e192",
+   "id": "22c3181e-3bd0-4762-8832-57bbe1882998",
    "name": "Check sources: trusted + last 24h",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -152,7 +152,7 @@
    }
   },
   {
-   "id": "cc745d8e-d128-4857-b67b-e0714432481a",
+   "id": "2c80654c-798a-415a-b8cb-4ccd7366912d",
    "name": "Verify facts (Claude fetches each source)",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -192,7 +192,7 @@
    "waitBetweenTries": 5000
   },
   {
-   "id": "ef6d3d1d-49a3-4d8f-ae4d-13606b9430fc",
+   "id": "a78076dd-0efb-4e5a-9f3f-5e0404b02e25",
    "name": "Keep verified stories (stop if under 4)",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -205,7 +205,7 @@
    }
   },
   {
-   "id": "8c823efb-7aef-4dbc-8bcd-346ffefec61a",
+   "id": "6756725d-a29c-4ef7-85d6-31a5ff3a9112",
    "name": "Write copy (Claude)",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -245,7 +245,7 @@
    "waitBetweenTries": 5000
   },
   {
-   "id": "f7f20489-a6f5-44d8-9deb-b8e0fa044262",
+   "id": "b7f8775d-b814-4ce8-a17a-de04437a782a",
    "name": "Check copy + build files",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -258,7 +258,7 @@
    }
   },
   {
-   "id": "9649eb3e-649d-4b4a-9209-5850afd99082",
+   "id": "8c5cf64d-d279-48c5-b1ee-1e6a89671e5c",
    "name": "Generate photos (OpenAI)",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -295,7 +295,7 @@
    "waitBetweenTries": 5000
   },
   {
-   "id": "4db27613-04a8-4403-b6a4-0bb8752e56db",
+   "id": "1b3c0b20-dab5-417d-b595-b699f45a1120",
    "name": "Collect files for GitHub",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -308,7 +308,7 @@
    }
   },
   {
-   "id": "86aa8480-adeb-4675-8bb8-aa44bbc53a26",
+   "id": "b7cf8699-49ca-4e29-9cbb-3cc6bb52afff",
    "name": "Look up existing file",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -354,7 +354,7 @@
    }
   },
   {
-   "id": "f2ae3e8d-ab29-494e-bb22-482a6f4e547e",
+   "id": "a40e5ca0-ef2f-4364-83fe-7072fe0787cd",
    "name": "Prepare upload",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -367,7 +367,7 @@
    }
   },
   {
-   "id": "973e6b04-eb1e-4ced-b4f2-bc13440e34f3",
+   "id": "2aa7d04b-76d1-4ed4-9cdc-0238561e9f40",
    "name": "Upload to GitHub (ready.txt last)",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -413,7 +413,7 @@
    "waitBetweenTries": 5000
   },
   {
-   "id": "5ebcaecb-ba9c-419e-ae71-a1ac2c59e4e9",
+   "id": "52cfb412-d230-42f4-9bab-86aaa0bee27e",
    "name": "Continue once",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -426,7 +426,7 @@
    }
   },
   {
-   "id": "bc5c38c0-5824-4ca0-8f88-a7aac4fc1aae",
+   "id": "09fa4be0-011a-42fc-b8a1-d9df048ae2bf",
    "name": "Wait for GitHub render",
    "type": "n8n-nodes-base.wait",
    "typeVersion": 1.1,
@@ -440,7 +440,7 @@
    }
   },
   {
-   "id": "5f9f4633-8cfe-459c-9b87-6d2b2994a1bd",
+   "id": "120cb758-f18b-4d0b-91c8-af87ebde1159",
    "name": "Fetch manifest from Pages",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -460,7 +460,7 @@
    "waitBetweenTries": 5000
   },
   {
-   "id": "e55c3fbb-79df-4ca8-9253-90d71105a336",
+   "id": "249579b7-8ed0-4431-b6b1-d81c1304c9fe",
    "name": "List files to attach",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -473,7 +473,7 @@
    }
   },
   {
-   "id": "4daf9683-a75d-442d-b0a5-da419662a0a2",
+   "id": "c6f699e1-8d2d-48aa-b5f4-476c6fd0a7f9",
    "name": "Download slides + PDF",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -498,7 +498,7 @@
    "waitBetweenTries": 5000
   },
   {
-   "id": "9db5d562-3b36-4ec0-9127-adbd4f6a866a",
+   "id": "022c0f86-0c26-4ec2-83bc-7ab5da988d22",
    "name": "Bundle attachments",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -511,7 +511,7 @@
    }
   },
   {
-   "id": "8971ded1-5b40-4e96-b001-9ba85da1e08a",
+   "id": "12aaa80f-8c9d-4521-a276-d5ccdb29025d",
    "name": "Email carousel to team",
    "type": "n8n-nodes-base.emailSend",
    "typeVersion": 2.1,
@@ -538,7 +538,7 @@
    }
   },
   {
-   "id": "b661be85-eef6-4ecc-ba0b-0cf9d4feef52",
+   "id": "9009e2ad-c6b2-4336-8df4-ea50b8a6a015",
    "name": "Zoho: get mailing lists",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -579,7 +579,7 @@
    "waitBetweenTries": 5000
   },
   {
-   "id": "ec491040-5575-4a2b-9773-687a496ababf",
+   "id": "48fc949b-70d8-4377-9fd0-d9a4e34b7f08",
    "name": "Find list key",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -592,7 +592,7 @@
    }
   },
   {
-   "id": "b8ddc96f-7b20-4bcc-b3d8-1d61a6a9c149",
+   "id": "008afd81-2aa6-4f5a-8bb9-7f5942b75cf4",
    "name": "Zoho: create campaign",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -650,7 +650,7 @@
    }
   },
   {
-   "id": "836dcdd9-b4c5-4896-aad6-449d7b21e7ea",
+   "id": "9a46b497-c47a-48ee-b0fb-e2abc9925d64",
    "name": "Check campaign created",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -659,12 +659,12 @@
     300
    ],
    "parameters": {
-    "jsCode": "const r = $input.first().json;\nconst key = r.campaignKey || r.campaignkey || (r.response && r.response.campaignKey);\nif (!key) throw new Error('Zoho did not create the campaign: ' + JSON.stringify(r));\nreturn [{ json: { campaignKey: key } }];\n"
+    "jsCode": "const cfg = $('Config').first().json;\nconst r = $input.first().json;\nconst key = r.campaignKey || r.campaignkey || (r.response && r.response.campaignKey);\nif (!key) throw new Error('Zoho did not create the campaign: ' + JSON.stringify(r));\n// Daily runs send at 9:00 AM IST. Manual test runs send about 45 minutes from now (time for Zoho's review).\nlet when = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));\nif (cfg.manual) { when = new Date(when.getTime() + 45 * 60000); } else { when.setHours(9, 0, 0, 0); }\nconst mins = Math.ceil(when.getMinutes() / 5) * 5;\nwhen.setMinutes(mins, 0, 0);\nconst pad = n => String(n).padStart(2, '0');\nconst h24 = when.getHours();\nreturn [{ json: {\n  campaignKey: key,\n  scheduleDate: `${pad(when.getMonth() + 1)}/${pad(when.getDate())}/${when.getFullYear()}`,\n  scheduleHour: String(h24 % 12 === 0 ? 12 : h24 % 12),\n  scheduleMinute: pad(when.getMinutes()),\n  am_pm: h24 < 12 ? 'am' : 'pm',\n  scheduledFor: when.toString().slice(0, 21) + ' IST',\n} }];\n"
    }
   },
   {
-   "id": "219c649c-99a1-48ba-b1b5-a76d09665f40",
-   "name": "Zoho: schedule for 9:00 AM IST",
+   "id": "c94a0cf6-a320-4ab0-a155-3d4d2685811f",
+   "name": "Zoho: schedule send (9:00 AM IST)",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
    "position": [
@@ -696,19 +696,19 @@
       },
       {
        "name": "scheduleDate",
-       "value": "={{ $('Config').first().json.dateMDY }}"
+       "value": "={{ $json.scheduleDate }}"
       },
       {
        "name": "scheduleHour",
-       "value": "9"
+       "value": "={{ $json.scheduleHour }}"
       },
       {
        "name": "scheduleMinute",
-       "value": "00"
+       "value": "={{ $json.scheduleMinute }}"
       },
       {
        "name": "am_pm",
-       "value": "am"
+       "value": "={{ $json.am_pm }}"
       },
       {
        "name": "sendingTZ",
@@ -725,7 +725,7 @@
    }
   },
   {
-   "id": "8677c1b7-8ede-40f2-bd0b-d1e186fcacee",
+   "id": "2a27b56a-a54c-4799-ba70-8f0388260076",
    "name": "Done summary",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -1029,14 +1029,14 @@
    "main": [
     [
      {
-      "node": "Zoho: schedule for 9:00 AM IST",
+      "node": "Zoho: schedule send (9:00 AM IST)",
       "type": "main",
       "index": 0
      }
     ]
    ]
   },
-  "Zoho: schedule for 9:00 AM IST": {
+  "Zoho: schedule send (9:00 AM IST)": {
    "main": [
     [
      {
