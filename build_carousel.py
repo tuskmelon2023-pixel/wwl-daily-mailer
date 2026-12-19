@@ -332,7 +332,12 @@ def render_slide(slide, idx, total, brand, images_dir, logo_img):
     # Keep the fixed footer line within the safe horizontal area on every
     # slide, while retaining the bounds-based vertical centring below.
     from datetime import datetime as _dt
-    footer_date = _dt.now()
+    # Use the carousel's own date (carousel.json "date") so re-runs keep the
+    # story date; fall back to today only if the date is missing or invalid.
+    try:
+        footer_date = _dt.strptime(str(brand.get("_carousel_date", "")), "%Y-%m-%d")
+    except ValueError:
+        footer_date = _dt.now()
     day = footer_date.day
     suffix = "th" if 11 <= day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
     date_label = f"{day}{suffix} {footer_date.strftime('%B %Y')}"
@@ -428,6 +433,7 @@ def main():
 
     brand = dict(DEFAULTS)
     brand.update(cfg.get("brand", {}))
+    brand["_carousel_date"] = cfg.get("date", "")
 
     slides = cfg.get("slides", [])
     if not slides:
