@@ -1,0 +1,1056 @@
+{
+ "name": "WWL Wowiz Daily - carousel + mailer",
+ "nodes": [
+  {
+   "id": "f093f9fd-96e3-46b2-962e-e65de6573171",
+   "name": "Weekdays 6 AM IST",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    300
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "0 6 * * 1-5"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "49229024-f7ea-46de-9bca-a9da27da43a7",
+   "name": "Run manually (test)",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    500
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "8fc1959b-6625-44e9-abfe-3a397be8f6c2",
+   "name": "Config",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    240,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// Run date in India time, plus the fixed settings for the whole workflow.\nconst ist = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));\nconst pad = n => String(n).padStart(2, '0');\nconst y = ist.getFullYear(), m = ist.getMonth() + 1, d = ist.getDate();\nconst months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];\nconst day = ist.getDay();\nlet manual = false;\ntry { manual = $('Run manually (test)').isExecuted; } catch (e) {}\nif (!manual && (day === 0 || day === 6)) throw new Error('Skipped: not a run day (weekend)');\n\nreturn [{ json: {\n  date: `${y}-${pad(m)}-${pad(d)}`,\n  dateDMY: `${pad(d)}-${pad(m)}-${y}`,\n  dateMDY: `${pad(m)}/${pad(d)}/${y}`,\n  subjectDate: `${pad(d)} ${months[m - 1]}'${String(y).slice(2)}`,\n  runStartedAt: new Date().toISOString(),\n  repo: 'tuskmelon2023-pixel/wwl-daily-mailer',\n  pagesBase: 'https://tuskmelon2023-pixel.github.io/wwl-daily-mailer',\n  zohoListName: 'Test- Tuskmelon',\n  model: 'claude-sonnet-5-5',\n  // Only these sites may be used as sources. Edit this list to add or remove trusted sites.\n  trustedDomains: [\n    'drewry.co.uk','xeneta.com','freightos.com','worldacd.com','iata.org','bimco.org','unctad.org','wto.org','imo.org',\n    'theloadstar.com','lloydslist.com','joc.com','splash247.com','seatrade-maritime.com','container-news.com',\n    'freightwaves.com','aircargonews.net','stattimes.com','maritimegateway.com','reuters.com',\n    'maersk.com','cma-cgm.com','msc.com','hapag-lloyd.com','one-line.com','evergreen-line.com','zim.com',\n    'portofrotterdam.com','portoflosangeles.org','polb.com','mpa.gov.sg','dpworld.com','psa-international.com',\n    'transnet.net','pancanal.com','suezcanal.gov.eg',\n    'pib.gov.in','dgft.gov.in','cbic.gov.in','shipmin.gov.in','commerce.gov.in','indianrailways.gov.in',\n    'jnport.gov.in','chennaiport.gov.in','concorindia.co.in','adaniports.com','dfccil.com',\n    'thehindubusinessline.com','economictimes.indiatimes.com','business-standard.com','livemint.com'\n  ],\n} }];\n"
+   }
+  },
+  {
+   "id": "8fe8a53c-4cf4-4d74-9d36-cf783c96063b",
+   "name": "Read rotation logs",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    480,
+    300
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "https://api.github.com/repos/tuskmelon2023-pixel/wwl-daily-mailer/contents/state/rotation.json",
+    "options": {
+     "timeout": 300000,
+     "response": {
+      "response": {
+       "neverError": true,
+       "fullResponse": true
+      }
+     }
+    },
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Accept",
+       "value": "application/vnd.github+json"
+      }
+     ]
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "",
+     "name": "GitHub WWL Mailer"
+    }
+   }
+  },
+  {
+   "id": "9207e2e5-4d38-4141-af07-ee5f2a974456",
+   "name": "Build research request",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    720,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// Builds the Claude research request. Search is limited to the trusted domains.\nconst cfg = $('Config').first().json;\nlet rotation = { stories: [], prompts: [] };\ntry {\n  const r = $input.first().json;\n  if (r.statusCode === 200 && r.body && r.body.content) {\n    rotation = JSON.parse(Buffer.from(r.body.content, 'base64').toString('utf8'));\n  }\n} catch (e) { /* first run: no log yet */ }\nconst recent = (rotation.stories || []).slice(-7).join('\\n') || '(none)';\n\nconst prompt = `Today is ${cfg.date} (India time). You are the research desk for WWL Group, an Indian logistics company, preparing its daily logistics news briefing.\n\nSearch ONLY for news published in the last 24 hours. Run several focused searches: ocean freight and container rates, port operations and congestion, air cargo, customs and trade policy, supply chain disruption, fuel and bunker costs, rail and road freight, warehousing, trade corridors, weather or strikes that actually stop freight, and infrastructure.\nINDIA PASS (mandatory): run at least two separate searches for Indian developments (JNPA/Nhava Sheva, Mundra, Chennai, Vizag, Kolkata ports; DGFT/CBIC notifications; Indian Railways freight corridors; Gati Shakti; Indian strikes or weather hitting freight).\n\nUse only original, credible reporting: carrier and port announcements, rate indices, government notices, established trade press. Never use blogs, social media posts, forums or aggregators.\n\nTopics covered in the last 7 days (do not repeat unless there is a genuinely new dated development):\n${recent}\n\nOVERUSED TOPICS: container rate-index headlines (WCI, SCFI, Freightos weekly), air cargo demand cooling or growth slowing, Gulf routing and transits, Nhava Sheva/Mundra congestion. Include at most one of these, only if it has a major new development.\nWar-neutral: report conflict-driven disruption as logistics facts only, with no sides. Never name the Strait of Hormuz; say \"Gulf maritime corridor\".\n\nFind 8 to 10 candidate stories. Score each 1-10 on: cost (freight costs), transit (transit times), volume (trade volumes), risk (supply chain risk), ops (logistics operations).\n\nReply with ONLY a JSON object, no prose, in this shape:\n{\"candidates\":[{\"id\":\"c1\",\"title\":\"...\",\"summary\":\"2-3 factual sentences\",\"outlet\":\"publisher name\",\"url\":\"exact https URL of the article you read\",\"published_at\":\"ISO 8601 date-time of publication\",\"figures\":[\"each number or date you will rely on, exactly as written in the source\"],\"india\":true,\"topic_key\":\"short topic label\",\"scores\":{\"cost\":0,\"transit\":0,\"volume\":0,\"risk\":0,\"ops\":0}}],\"suggested_slide_count\":5}`;\n\nreturn [{ json: { rotation, body: {\n  model: cfg.model,\n  max_tokens: 8000,\n  tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 18, allowed_domains: cfg.trustedDomains }],\n  messages: [{ role: 'user', content: prompt }],\n} } }];\n"
+   }
+  },
+  {
+   "id": "daa449e3-6b74-4253-98f4-461dcf825d1a",
+   "name": "Research (Claude + trusted-site search)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    960,
+    300
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages",
+    "options": {
+     "timeout": 600000
+    },
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "anthropic-version",
+       "value": "2023-06-01"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}"
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "UhVnOh8yYajDPlBw",
+     "name": "Anthropic API Key"
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "id": "633d3735-5e63-4f88-8cc8-c47665e6e192",
+   "name": "Check sources: trusted + last 24h",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1200,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// Reads Claude's research, then keeps only stories from trusted domains published in the last 24-30 hours.\nconst cfg = $('Config').first().json;\nconst res = $input.first().json;\nconst text = (res.content || []).filter(b => b.type === 'text').map(b => b.text).join('\\n');\nconst m = text.match(/\\{[\\s\\S]*\\}/);\nif (!m) throw new Error('Research step returned no JSON. Stop.');\nlet data;\ntry { data = JSON.parse(m[0]); } catch (e) { throw new Error('Research JSON could not be read: ' + e.message); }\n\nconst now = new Date(cfg.runStartedAt).getTime();\nconst trusted = host => cfg.trustedDomains.some(d => host === d || host.endsWith('.' + d));\nconst rejected = [];\nconst kept = [];\nfor (const c of data.candidates || []) {\n  let host = '';\n  try { host = new URL(c.url).hostname.replace(/^www\\./, ''); } catch (e) {}\n  const pub = Date.parse(c.published_at);\n  const ageH = (now - pub) / 3.6e6;\n  if (!c.url || !c.url.startsWith('https://')) { rejected.push([c.title, 'no https link']); continue; }\n  if (!trusted(host)) { rejected.push([c.title, 'untrusted site ' + host]); continue; }\n  if (!pub || ageH > 30 || ageH < -2) { rejected.push([c.title, 'not within 24 hours (' + c.published_at + ')']); continue; }\n  const s = c.scores || {};\n  c.total = ['cost','transit','volume','risk','ops'].reduce((a, k) => a + (Number(s[k]) || 0), 0);\n  kept.push(c);\n}\nkept.sort((a, b) => b.total - a.total);\nif (kept.length < 4) throw new Error(`Only ${kept.length} stories passed the trusted-site and 24-hour checks. Rejected: ${JSON.stringify(rejected)}`);\n\nconst list = kept.slice(0, 8).map(c => `- id ${c.id} | ${c.url}\\n  claimed date: ${c.published_at}\\n  claimed figures: ${JSON.stringify(c.figures || [])}\\n  summary: ${c.summary}`).join('\\n');\nconst verifyPrompt = `You are a fact-checker. For each story below, fetch the URL and check it against the page itself.\nFor each one confirm: (1) the page is a real article from that publisher, not an aggregator or social post; (2) its publication date is within 24 hours of ${cfg.runStartedAt}; (3) every claimed figure appears on the page with the same meaning; (4) the summary is accurate.\nIf you cannot fetch a page, mark it not ok.\n\n${list}\n\nReply with ONLY JSON: {\"results\":[{\"id\":\"c1\",\"ok\":true,\"published_at\":\"date found on the page\",\"reason\":\"short reason, especially if not ok\"}]}`;\n\nreturn [{ json: {\n  candidates: kept.slice(0, 8), rejected,\n  suggested: data.suggested_slide_count || 5,\n  verifyBody: {\n    model: cfg.model, max_tokens: 6000,\n    tools: [{ type: 'web_fetch_20250910', name: 'web_fetch', max_uses: 10, allowed_domains: cfg.trustedDomains }],\n    messages: [{ role: 'user', content: verifyPrompt }],\n  },\n} }];\n"
+   }
+  },
+  {
+   "id": "cc745d8e-d128-4857-b67b-e0714432481a",
+   "name": "Verify facts (Claude fetches each source)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1440,
+    300
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages",
+    "options": {
+     "timeout": 600000
+    },
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "anthropic-version",
+       "value": "2023-06-01"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.verifyBody) }}"
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "UhVnOh8yYajDPlBw",
+     "name": "Anthropic API Key"
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "id": "ef6d3d1d-49a3-4d8f-ae4d-13606b9430fc",
+   "name": "Keep verified stories (stop if under 4)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1680,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// Keeps only stories the fact-check confirmed. Stops the whole run if fewer than 4 pass.\nconst cfg = $('Config').first().json;\nconst prev = $('Check sources: trusted + last 24h').first().json;\nconst rotation = $('Build research request').first().json.rotation;\nconst text = ($input.first().json.content || []).filter(b => b.type === 'text').map(b => b.text).join('\\n');\nconst m = text.match(/\\{[\\s\\S]*\\}/);\nif (!m) throw new Error('Fact-check returned no JSON. Stop.');\nconst results = JSON.parse(m[0]).results || [];\nconst ok = new Set(results.filter(r => r.ok === true).map(r => r.id));\nconst verified = prev.candidates.filter(c => ok.has(c.id));\nconst failed = results.filter(r => r.ok !== true);\nif (verified.length < 4) throw new Error(`Only ${verified.length} stories passed fact-check. Nothing was sent. Failed: ${JSON.stringify(failed)}`);\n\nlet count = Math.min(Math.max(Number(prev.suggested) || 5, 4), 6);\ncount = Math.min(count, verified.length);\nconst chosen = verified.slice(0, count);\n\nconst brief = chosen.map((c, i) => `Story ${i + 1}: ${c.title}\\nSource: ${c.outlet} | ${c.url} | published ${c.published_at}\\nFacts: ${c.summary}\\nFigures you may use (and no others): ${JSON.stringify(c.figures || [])}`).join('\\n\\n');\nconst prompts = (rotation.prompts || []).slice(-7).join('\\n') || '(none)';\n\nconst copyPrompt = `Write today's WWL Group logistics carousel and mailer copy from these verified stories, in this order. Date: ${cfg.date}.\n\n${brief}\n\nRULES (absolute):\n- No em dashes anywhere. Use commas, colons or full stops.\n- War-neutral: logistics facts and business impact only. Never name the Strait of Hormuz; say \"Gulf maritime corridor\".\n- Senior officials always get their full title, e.g. \"Prime Minister Narendra Modi\", never a bare surname.\n- No competitor put-downs, no hype, no exclamation marks, no buzzwords. Confident, precise, peer tone for a C-suite logistics audience.\n- Use ONLY the figures listed for each story. Never invent or carry over numbers.\n\nFor each story write:\n- chip: max 2 words, a category tag (e.g. Freight Rates, Port Alert, Air Cargo, Customs, India Ports, Rail Freight).\n- headline: max 10 words, specific, precise verbs. Wrap the key 2-3 word phrase in *asterisks* (exactly one highlight).\n- body: one paragraph, 2-3 sentences, 20-35 words: what happened, why it matters, what the reader should do. Do not leave a single word alone on the last line, so avoid very short final words where possible.\n- image_prompt: one ultra-realistic editorial photo, portrait. Rules: no text, numbers, signage, logos, flags or watermarks; no faces at all (people only from behind, silhouetted or as hands); never foreign faces; no military or conflict visuals; real logistics environments; key subject centred so 60% stays visible above the lower text area. Each slide a different shot type (macro detail, overhead, aerial, weather/mood, night/interior, human working shot, wide establishing max one) and vary environments (warehouses, rail yards, road freight, air cargo aprons, customs halls, cold storage, control rooms, depots). Avoid looks used in the last 7 days:\n${prompts}\n- shot_type: 1-3 words.\n- primary_overlay: 0.55 for dark/moody images, 0.60 for bright ones.\n\nAlso write:\n- preheader: one line under 90 characters for the email preview.\n- hook: one sharp line stating the day's core tension.\n- signal: one dense paragraph compressing the day's top figures, ending with what to do now.\n- hashtags: exactly 5 topical hashtags (no #WWLGroup or #WowizDaily, those are added).\n- keywords: 8-10 long-tail search phrases.\n- rotation_line: \"chip1, chip2, ... | one-line topic summary per slide separated by semicolons\".\n\nReply with ONLY JSON:\n{\"slides\":[{\"chip\":\"\",\"headline\":\"\",\"body\":\"\",\"image_prompt\":\"\",\"shot_type\":\"\",\"primary_overlay\":0.55}],\"preheader\":\"\",\"hook\":\"\",\"signal\":\"\",\"hashtags\":[],\"keywords\":[],\"rotation_line\":\"\"}`;\n\nreturn [{ json: { chosen, failed, copyBody: { model: cfg.model, max_tokens: 6000, messages: [{ role: 'user', content: copyPrompt }] } } }];\n"
+   }
+  },
+  {
+   "id": "8c823efb-7aef-4dbc-8bcd-346ffefec61a",
+   "name": "Write copy (Claude)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1920,
+    300
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages",
+    "options": {
+     "timeout": 600000
+    },
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "anthropic-version",
+       "value": "2023-06-01"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.copyBody) }}"
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "UhVnOh8yYajDPlBw",
+     "name": "Anthropic API Key"
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "id": "f7f20489-a6f5-44d8-9deb-b8e0fa044262",
+   "name": "Check copy + build files",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2160,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// Checks the copy against the brand rules, then builds carousel.json, mailer.json and the captions file.\nconst cfg = $('Config').first().json;\nconst chosen = $('Keep verified stories (stop if under 4)').first().json.chosen;\nconst rotation = $('Build research request').first().json.rotation;\nconst text = ($input.first().json.content || []).filter(b => b.type === 'text').map(b => b.text).join('\\n');\nconst m = text.match(/\\{[\\s\\S]*\\}/);\nif (!m) throw new Error('Copy step returned no JSON. Stop.');\nconst c = JSON.parse(m[0]);\nconst slides = c.slides || [];\nif (slides.length !== chosen.length) throw new Error(`Copy has ${slides.length} slides but ${chosen.length} stories were verified.`);\n\nconst problems = [];\nconst all = JSON.stringify(c);\nif (/\\u2014/.test(all)) problems.push('em dash found');\nif (/hormuz/i.test(all)) problems.push('names the Strait of Hormuz');\nif (/(^|[^r]\\s)Modi\\b/.test(all.replace(/Prime Minister (Narendra )?Modi/g, ''))) problems.push('\"Modi\" without full title');\nif (/!/.test(slides.map(s => s.headline + s.body).join(' '))) problems.push('exclamation mark');\nslides.forEach((s, i) => {\n  const n = i + 1;\n  const words = t => String(t || '').replace(/\\*/g, '').trim().split(/\\s+/).filter(Boolean).length;\n  if (words(s.chip) > 2) problems.push(`slide ${n}: chip over 2 words`);\n  if (words(s.headline) > 10) problems.push(`slide ${n}: headline over 10 words`);\n  if ((String(s.headline).match(/\\*/g) || []).length !== 2) problems.push(`slide ${n}: headline needs exactly one *highlight*`);\n  const bw = words(s.body);\n  if (bw < 18 || bw > 40) problems.push(`slide ${n}: body is ${bw} words (20-35 expected)`);\n});\nif (problems.length) throw new Error('Copy failed brand checks, nothing was sent: ' + problems.join('; '));\n\nconst carousel = {\n  date: cfg.date,\n  brand: { chip_bg: '#2E3191', chip_text: '#FFFFFF', accent: '#2E3191', highlight_color: '#E88024', logo_width: 180 },\n  slides: slides.map((s, i) => ({\n    chip: s.chip, headline: s.headline, body: [s.body],\n    image: `slide_${String(i + 1).padStart(2, '0')}.jpg`,\n    primary_overlay: Math.min(Math.max(Number(s.primary_overlay) || 0.55, 0.5), 0.65),\n  })),\n};\nconst mailer = {\n  date: cfg.date,\n  preheader: c.preheader,\n  stories: slides.map((s, i) => ({\n    chip: s.chip, headline: s.headline, body: s.body,\n    source_name: chosen[i].outlet, source_url: chosen[i].url,\n    image: `slide_${String(i + 1).padStart(2, '0')}.jpg`,\n  })),\n};\nconst subject = `Wowiz Daily - ${cfg.subjectDate} | ${slides[0].headline.replace(/\\*/g, '')}`;\n\nconst tags = (c.hashtags || []).slice(0, 5).map(h => '#' + String(h).replace(/^#/, '')).join(' ');\nconst cta = `Follow WWL Group for the latest logistics, freight, and supply chain updates.\\n\\nAnd if you're looking for a reliable logistics partner to move your cargo smoothly in a fast-changing market, we're here to support you.`;\nconst ig = `${c.hook}\\n\\n${c.signal}\\n\\n${cta}\\n\\n\ud83d\udce9 Enquire now through the link in our bio.\\n\\n#WWLGroup #WowizDaily ${tags}\\n\\n[${(c.keywords || []).join(', ')}]`;\nconst li = `${c.hook}\\n\\n${c.signal}\\n\\n${cta}\\n\\n\ud83d\udce9 Enquire now through the link given below.\\nhttps://www.go2wwl.in/contact-us/enquiries/?utm_source=Tuskmelon&utm_medium=Socials\\n\\n#WWLGroup #WowizDaily ${tags}`;\nconst sources = chosen.map(s => `${s.outlet} (published ${s.published_at}): ${s.url}`).join('\\n');\nconst captions = `SECTION 1: INSTAGRAM CAPTION\\n\\n${ig}\\n\\nSECTION 2: LINKEDIN CAPTION\\n\\n${li}\\n\\nSECTION 3: SOURCES\\n\\n${sources}\\n`;\nif (/\\u2014/.test(captions)) throw new Error('Em dash found in captions. Stop.');\n\nconst stories = [...(rotation.stories || []), `${cfg.date} | ${c.rotation_line}`].slice(-30);\nconst prompts = [...(rotation.prompts || []), `${cfg.date} | ${slides.map(s => s.shot_type).join(', ')}`].slice(-30);\n\nconst emailText = `Today's carousel (${slides.length} slides) and the captions are below. Slides and PDF are attached.\\n\\nMailer subject: ${subject}\\nMailer link: ${cfg.pagesBase}/${cfg.date}/mailer.html\\nThe mailer is scheduled in Zoho Campaigns for 9:00 AM IST.\\n\\n${captions}`;\n\nconst payload = { carousel, mailer, subject, captions, emailText, rotation: { stories, prompts } };\nreturn slides.map((s, i) => ({ json: {\n  ...(i === 0 ? payload : {}),\n  slideIndex: i + 1,\n  imageBody: { model: 'gpt-image-1', prompt: s.image_prompt, size: '1024x1536', quality: 'high', output_format: 'jpeg', n: 1 },\n} }));\n"
+   }
+  },
+  {
+   "id": "9649eb3e-649d-4b4a-9209-5850afd99082",
+   "name": "Generate photos (OpenAI)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2400,
+    300
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/images/generations",
+    "options": {
+     "timeout": 600000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 500
+      }
+     }
+    },
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.imageBody) }}"
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "WCVIxfUYoqlKAxkV",
+     "name": "OpenAI API Key"
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "id": "4db27613-04a8-4403-b6a4-0bb8752e56db",
+   "name": "Collect files for GitHub",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2640,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// One item per file to upload. ready.txt goes last because it starts the GitHub render.\nconst cfg = $('Config').first().json;\nconst p = $('Check copy + build files').first().json;\nconst b64 = s => Buffer.from(typeof s === 'string' ? s : JSON.stringify(s, null, 2), 'utf8').toString('base64');\nconst dir = `jobs/${cfg.date}`;\nconst files = [];\n$input.all().forEach((it, i) => {\n  const data = it.json.data && it.json.data[0];\n  if (!data || !data.b64_json) throw new Error(`Photo ${i + 1} was not generated. Stop.`);\n  files.push({ path: `${dir}/slide_${String(i + 1).padStart(2, '0')}.jpg`, content: data.b64_json });\n});\nfiles.push({ path: `${dir}/carousel.json`, content: b64(p.carousel) });\nfiles.push({ path: `${dir}/mailer.json`, content: b64(p.mailer) });\nfiles.push({ path: `${dir}/WWL_Carousel_Captions_and_Sources.txt`, content: b64(p.captions) });\nfiles.push({ path: 'state/rotation.json', content: b64(p.rotation) });\nfiles.push({ path: `${dir}/ready.txt`, content: b64(`${cfg.date} ${new Date().toISOString()}`) });\nreturn files.map(f => ({ json: f }));\n"
+   }
+  },
+  {
+   "id": "86aa8480-adeb-4675-8bb8-aa44bbc53a26",
+   "name": "Look up existing file",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2880,
+    300
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "=https://api.github.com/repos/tuskmelon2023-pixel/wwl-daily-mailer/contents/{{ $json.path }}",
+    "options": {
+     "timeout": 300000,
+     "response": {
+      "response": {
+       "neverError": true,
+       "fullResponse": true
+      }
+     },
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 200
+      }
+     }
+    },
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Accept",
+       "value": "application/vnd.github+json"
+      }
+     ]
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "",
+     "name": "GitHub WWL Mailer"
+    }
+   }
+  },
+  {
+   "id": "f2ae3e8d-ab29-494e-bb22-482a6f4e547e",
+   "name": "Prepare upload",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3120,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// Adds the existing file's sha (needed by GitHub when a file is replaced, e.g. a same-day re-run).\nconst cfg = $('Config').first().json;\nconst files = $('Collect files for GitHub').all();\nreturn $input.all().map((it, i) => {\n  const f = files[i].json;\n  const r = it.json;\n  const body = { message: `Wowiz Daily ${cfg.date}: ${f.path.split('/').pop()}`, content: f.content, branch: 'main' };\n  if (r.statusCode === 200 && r.body && r.body.sha) body.sha = r.body.sha;\n  return { json: { path: f.path, body } };\n});\n"
+   }
+  },
+  {
+   "id": "973e6b04-eb1e-4ced-b4f2-bc13440e34f3",
+   "name": "Upload to GitHub (ready.txt last)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3360,
+    300
+   ],
+   "parameters": {
+    "method": "PUT",
+    "url": "=https://api.github.com/repos/tuskmelon2023-pixel/wwl-daily-mailer/contents/{{ $json.path }}",
+    "options": {
+     "timeout": 300000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 1500
+      }
+     }
+    },
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Accept",
+       "value": "application/vnd.github+json"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}"
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "",
+     "name": "GitHub WWL Mailer"
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "id": "5ebcaecb-ba9c-419e-ae71-a1ac2c59e4e9",
+   "name": "Continue once",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3600,
+    300
+   ],
+   "parameters": {
+    "jsCode": "return [{ json: { uploaded: $input.all().length } }];"
+   }
+  },
+  {
+   "id": "bc5c38c0-5824-4ca0-8f88-a7aac4fc1aae",
+   "name": "Wait for GitHub render",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    3840,
+    300
+   ],
+   "parameters": {
+    "amount": 120,
+    "unit": "seconds"
+   }
+  },
+  {
+   "id": "5f9f4633-8cfe-459c-9b87-6d2b2994a1bd",
+   "name": "Fetch manifest from Pages",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    4080,
+    300
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "=https://tuskmelon2023-pixel.github.io/wwl-daily-mailer/{{ $('Config').first().json.date }}/manifest.json?t={{ Date.now() }}",
+    "options": {
+     "timeout": 300000
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "id": "e55c3fbb-79df-4ca8-9253-90d71105a336",
+   "name": "List files to attach",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4320,
+    300
+   ],
+   "parameters": {
+    "jsCode": "const cfg = $('Config').first().json;\nconst m = $input.first().json;\nif (m.date !== cfg.date) throw new Error(`GitHub render has not published today's files yet (manifest shows ${m.date}).`);\nreturn [...m.slides, m.pdf].map(url => ({ json: { url, name: url.split('/').pop() } }));\n"
+   }
+  },
+  {
+   "id": "4daf9683-a75d-442d-b0a5-da419662a0a2",
+   "name": "Download slides + PDF",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    4560,
+    300
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "={{ $json.url }}",
+    "options": {
+     "timeout": 300000,
+     "response": {
+      "response": {
+       "responseFormat": "file"
+      }
+     }
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "id": "9db5d562-3b36-4ec0-9127-adbd4f6a866a",
+   "name": "Bundle attachments",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4800,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// Puts all downloaded files on one item so the email node can attach them together.\nconst binary = {};\nconst names = [];\n$input.all().forEach((it, i) => {\n  const key = 'file' + i;\n  binary[key] = it.binary.data;\n  binary[key].fileName = $('List files to attach').all()[i].json.name;\n  names.push(key);\n});\nreturn [{ json: { attachmentList: names.join(',') }, binary }];\n"
+   }
+  },
+  {
+   "id": "8971ded1-5b40-4e96-b001-9ba85da1e08a",
+   "name": "Email carousel to team",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    5040,
+    300
+   ],
+   "parameters": {
+    "fromEmail": "social@tuskmelon.com",
+    "toEmail": "Manikandan@tuskmelon.com, nikhil@tuskmelon.com",
+    "subject": "=WWL Daily Logistics Carousel - {{ $('Config').first().json.dateDMY }}",
+    "emailFormat": "text",
+    "text": "={{ $('Check copy + build files').first().json.emailText }}",
+    "options": {
+     "ccEmail": "Ashok@tuskmelon.com, Dharani@tuskmelon.com, Hariharan@tuskmelon.com",
+     "attachments": "={{ $json.attachmentList }}"
+    }
+   },
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "Zoho SMTP social@tuskmelon.com"
+    }
+   }
+  },
+  {
+   "id": "b661be85-eef6-4ecc-ba0b-0cf9d4feef52",
+   "name": "Zoho: get mailing lists",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    5280,
+    300
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "https://campaigns.zoho.in/api/v1.1/getmailinglists",
+    "options": {
+     "timeout": 300000
+    },
+    "authentication": "genericCredentialType",
+    "genericAuthType": "oAuth2Api",
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "resfmt",
+       "value": "JSON"
+      },
+      {
+       "name": "range",
+       "value": "200"
+      }
+     ]
+    }
+   },
+   "credentials": {
+    "oAuth2Api": {
+     "id": "gTRWOFbAOXwWTJnz",
+     "name": "Zoho Campaigns WWL"
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "id": "ec491040-5575-4a2b-9773-687a496ababf",
+   "name": "Find list key",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    5520,
+    300
+   ],
+   "parameters": {
+    "jsCode": "const cfg = $('Config').first().json;\nconst p = $('Check copy + build files').first().json;\nconst r = $input.first().json;\nconst lists = r.list_of_details || [];\nconst hit = lists.find(l => (l.listname || '').trim() === cfg.zohoListName);\nif (!hit) throw new Error(`Zoho list \"${cfg.zohoListName}\" not found. Lists: ${lists.map(l => l.listname).join(', ')}`);\nreturn [{ json: {\n  campaignName: `Wowiz Daily ${cfg.date}`,\n  subject: p.subject,\n  contentUrl: `${cfg.pagesBase}/${cfg.date}/mailer.html`,\n  listDetails: JSON.stringify({ [hit.listkey]: [] }),\n} }];\n"
+   }
+  },
+  {
+   "id": "b8ddc96f-7b20-4bcc-b3d8-1d61a6a9c149",
+   "name": "Zoho: create campaign",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    5760,
+    300
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://campaigns.zoho.in/api/v1.1/createCampaign",
+    "options": {
+     "timeout": 300000
+    },
+    "authentication": "genericCredentialType",
+    "genericAuthType": "oAuth2Api",
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "resfmt",
+       "value": "JSON"
+      },
+      {
+       "name": "campaignname",
+       "value": "={{ $json.campaignName }}"
+      },
+      {
+       "name": "from_email",
+       "value": "digi.mktg@go2wwl.in"
+      },
+      {
+       "name": "from_name",
+       "value": "WWL Group"
+      },
+      {
+       "name": "subject",
+       "value": "={{ $json.subject }}"
+      },
+      {
+       "name": "content_url",
+       "value": "={{ $json.contentUrl }}"
+      },
+      {
+       "name": "list_details",
+       "value": "={{ $json.listDetails }}"
+      }
+     ]
+    }
+   },
+   "credentials": {
+    "oAuth2Api": {
+     "id": "gTRWOFbAOXwWTJnz",
+     "name": "Zoho Campaigns WWL"
+    }
+   }
+  },
+  {
+   "id": "836dcdd9-b4c5-4896-aad6-449d7b21e7ea",
+   "name": "Check campaign created",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    6000,
+    300
+   ],
+   "parameters": {
+    "jsCode": "const r = $input.first().json;\nconst key = r.campaignKey || r.campaignkey || (r.response && r.response.campaignKey);\nif (!key) throw new Error('Zoho did not create the campaign: ' + JSON.stringify(r));\nreturn [{ json: { campaignKey: key } }];\n"
+   }
+  },
+  {
+   "id": "219c649c-99a1-48ba-b1b5-a76d09665f40",
+   "name": "Zoho: schedule for 9:00 AM IST",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    6240,
+    300
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://campaigns.zoho.in/api/v1.1/sendcampaign",
+    "options": {
+     "timeout": 300000
+    },
+    "authentication": "genericCredentialType",
+    "genericAuthType": "oAuth2Api",
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "resfmt",
+       "value": "JSON"
+      },
+      {
+       "name": "isschedule",
+       "value": "true"
+      },
+      {
+       "name": "campaignkey",
+       "value": "={{ $json.campaignKey }}"
+      },
+      {
+       "name": "scheduleDate",
+       "value": "={{ $('Config').first().json.dateMDY }}"
+      },
+      {
+       "name": "scheduleHour",
+       "value": "9"
+      },
+      {
+       "name": "scheduleMinute",
+       "value": "00"
+      },
+      {
+       "name": "am_pm",
+       "value": "am"
+      },
+      {
+       "name": "sendingTZ",
+       "value": "Asia/Kolkata"
+      }
+     ]
+    }
+   },
+   "credentials": {
+    "oAuth2Api": {
+     "id": "gTRWOFbAOXwWTJnz",
+     "name": "Zoho Campaigns WWL"
+    }
+   }
+  },
+  {
+   "id": "8677c1b7-8ede-40f2-bd0b-d1e186fcacee",
+   "name": "Done summary",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    6480,
+    300
+   ],
+   "parameters": {
+    "jsCode": "const cfg = $('Config').first().json;\nconst p = $('Check copy + build files').first().json;\nconst r = $input.first().json;\nconst status = r.campaign_status || (r.response && r.response.campaign_status) || r.message || JSON.stringify(r);\nreturn [{ json: { date: cfg.date, subject: p.subject, slides: p.carousel.slides.length, zoho: status,\n  mailer: `${cfg.pagesBase}/${cfg.date}/mailer.html` } }];\n"
+   }
+  }
+ ],
+ "connections": {
+  "Weekdays 6 AM IST": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Run manually (test)": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read rotation logs",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read rotation logs": {
+   "main": [
+    [
+     {
+      "node": "Build research request",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build research request": {
+   "main": [
+    [
+     {
+      "node": "Research (Claude + trusted-site search)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Research (Claude + trusted-site search)": {
+   "main": [
+    [
+     {
+      "node": "Check sources: trusted + last 24h",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check sources: trusted + last 24h": {
+   "main": [
+    [
+     {
+      "node": "Verify facts (Claude fetches each source)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Verify facts (Claude fetches each source)": {
+   "main": [
+    [
+     {
+      "node": "Keep verified stories (stop if under 4)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Keep verified stories (stop if under 4)": {
+   "main": [
+    [
+     {
+      "node": "Write copy (Claude)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Write copy (Claude)": {
+   "main": [
+    [
+     {
+      "node": "Check copy + build files",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check copy + build files": {
+   "main": [
+    [
+     {
+      "node": "Generate photos (OpenAI)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Generate photos (OpenAI)": {
+   "main": [
+    [
+     {
+      "node": "Collect files for GitHub",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Collect files for GitHub": {
+   "main": [
+    [
+     {
+      "node": "Look up existing file",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Look up existing file": {
+   "main": [
+    [
+     {
+      "node": "Prepare upload",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare upload": {
+   "main": [
+    [
+     {
+      "node": "Upload to GitHub (ready.txt last)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Upload to GitHub (ready.txt last)": {
+   "main": [
+    [
+     {
+      "node": "Continue once",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Continue once": {
+   "main": [
+    [
+     {
+      "node": "Wait for GitHub render",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait for GitHub render": {
+   "main": [
+    [
+     {
+      "node": "Fetch manifest from Pages",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fetch manifest from Pages": {
+   "main": [
+    [
+     {
+      "node": "List files to attach",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "List files to attach": {
+   "main": [
+    [
+     {
+      "node": "Download slides + PDF",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Download slides + PDF": {
+   "main": [
+    [
+     {
+      "node": "Bundle attachments",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Bundle attachments": {
+   "main": [
+    [
+     {
+      "node": "Email carousel to team",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Email carousel to team": {
+   "main": [
+    [
+     {
+      "node": "Zoho: get mailing lists",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Zoho: get mailing lists": {
+   "main": [
+    [
+     {
+      "node": "Find list key",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Find list key": {
+   "main": [
+    [
+     {
+      "node": "Zoho: create campaign",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Zoho: create campaign": {
+   "main": [
+    [
+     {
+      "node": "Check campaign created",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check campaign created": {
+   "main": [
+    [
+     {
+      "node": "Zoho: schedule for 9:00 AM IST",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Zoho: schedule for 9:00 AM IST": {
+   "main": [
+    [
+     {
+      "node": "Done summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Asia/Kolkata",
+  "saveManualExecutions": true
+ }
+}
