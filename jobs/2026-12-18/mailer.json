@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-18",
+  "preheader": "Asia-Europe rates, a new India-Red Sea service and holiday disruptions to plan around.",
+  "stories": [
+    {
+      "chip": "Freight Rates",
+      "headline": "Asia-Europe *spot rates climb* again",
+      "body": "Drewry's index rose 6% to US$4,609 per 40-foot container, while Shanghai-Rotterdam jumped 15% to US$4,869. Price January allocations now and review Europe-bound landed costs.",
+      "source_name": "Drewry",
+      "source_url": "https://www.drewry.co.uk/supply-chain-advisors/world-container-index-weekly-update/world-container-index-assessed-by-drewry",
+      "image": "slide_01.jpg"
+    },
+    {
+      "chip": "India Trade",
+      "headline": "India-Red Sea *direct service* starts Sunday",
+      "body": "ESL's IRC2 is scheduled to depart Mundra on 20 December, calling Nhava Sheva, Jeddah and Aqaba. Indian exporters should assess direct space and intermodal connections before bookings tighten.",
+      "source_name": "Maritime Gateway",
+      "source_url": "https://www.maritimegateway.com/emirates-shipping-line-to-launch-direct-mundra-and-nhava-sheva-service-to-jeddah-and-aqaba/",
+      "image": "slide_02.jpg"
+    },
+    {
+      "chip": "Road Freight",
+      "headline": "Indonesia *limits heavy trucks* through 5 January",
+      "body": "Indonesia began continuous operating restrictions today for trucks with three or more axles, running through 5 January. Route planners should confirm exemptions and build road buffers.",
+      "source_name": "Indonesia Directorate General of Land Transportation",
+      "source_url": "https://hubdat.kemenhub.go.id/id/publikasi/pengaturan-operasional-angkutan-barang-pada-periode-libur-natal-2026-dan-tahun-baru-2027/",
+      "image": "slide_03.jpg"
+    },
+    {
+      "chip": "Port Alert",
+      "headline": "Cyprus *dock strike* tests holiday cargo plans",
+      "body": "Dockworkers and cargo tally clerks across Cyprus plan a 24-hour walkout today, including Limassol. Check vessel cut-offs and gate appointments, as handling delays may affect holiday-bound cargo.",
+      "source_name": "KNEWS Cyprus",
+      "source_url": "https://knews.kathimerini.com.cy/en/news/dockworkers-plan-24-hour-strike-a-week-before-christmas",
+      "image": "slide_04.jpg"
+    },
+    {
+      "chip": "Air Cargo",
+      "headline": "Air cargo *growth moderates* into 2027",
+      "body": "IATA expects global air-cargo growth to slow from 5.3% in 2026 to 3.1% in 2027. Demand from AI-related goods remains supportive, so secure specialist capacity early.",
+      "source_name": "IATA",
+      "source_url": "https://www.iata.org/en/iata-repository/publications/economic-reports/global-outlook-for-air-transport-december-2026",
+      "image": "slide_05.jpg"
+    }
+  ]
+}
