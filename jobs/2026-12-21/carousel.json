@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-21",
+  "brand": {
+    "chip_bg": "#2E3191",
+    "chip_text": "#FFFFFF",
+    "accent": "#2E3191",
+    "highlight_color": "#E88024",
+    "logo_width": 180
+  },
+  "slides": [
+    {
+      "chip": "Maritime Security",
+      "headline": "Gulf corridor STS drone strike *heightens tanker risks*",
+      "body": [
+        "A drone struck tanker SHT2 22.5 nm south of Al Faw on 20 December at 13:55 hrs. Shippers must review STS transfer protocols and regional routing alerts immediately."
+      ],
+      "image": "slide_01.jpg",
+      "primary_overlay": 0.55
+    },
+    {
+      "chip": "Ocean Network",
+      "headline": "MSC swaps Felixstowe for Le Havre *on Transatlantic loop*",
+      "body": [
+        "MSC revised its Mexico Gulf Express on 21 December 2026, replacing Felixstowe with Le Havre. UK shippers must re-evaluate feeder options to maintain reliable Gulf schedules."
+      ],
+      "image": "slide_02.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Carrier Loops",
+      "headline": "MSC expands Dragon service *across Mediterranean hubs*",
+      "body": [
+        "MSC added Nador West Med and restored Gioia Tauro on its Dragon service on 20 December 2026. Cargo planners should leverage these restored feeder links for West Med transshipments."
+      ],
+      "image": "slide_03.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Terminal Tech",
+      "headline": "Dalian Zone 3 cuts *stowage planning cycles* drastically",
+      "body": [
+        "Dalian launched Northeast China's first fully automated terminal at Zone 3, deploying eight quay cranes, 24 rail-mounted yard cranes, and 40 driverless trucks. The setup cuts planning to 5 minutes."
+      ],
+      "image": "slide_04.jpg",
+      "primary_overlay": 0.55
+    },
+    {
+      "chip": "Green Shipping",
+      "headline": "EU certifies Indian yards *under ship recycling regulation*",
+      "body": [
+        "The European Commission approved the first Indian recycling yards on December 20, 2026. Fleet operators can now legally route EU-flagged tonnage to compliant Indian yards for sustainable disposal."
+      ],
+      "image": "slide_05.jpg",
+      "primary_overlay": 0.55
+    }
+  ]
+}
