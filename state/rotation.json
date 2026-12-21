@@ -1,6 +1,5 @@
 {
   "stories": [
-    "2026-11-10 | India Ports, Rail Alert, Customs, Freight Rates, Air Cargo | JNPA handles a record 864,255 TEU; Krefeld disruption holds Italy-bound rail freight; France customs outage affects UK-bound transit; WCI eases to $4,389; winter schedules reduce belly capacity.",
     "2026-11-11 | Air Cargo, Port Alert, India Customs, Gulf Rates, Port Alert | Shenzhen belly cargo pauses for APEC; Algeciras terminals halt for 24 hours; SCMTR export-message transition begins; Greater China-to-Middle East rates stay high; Yantian crane incident needs schedule checks.",
     "2026-11-12 | Port Fees, Road Freight, Air Cargo, India Rates, Suez Return | US China-linked vessel-fee suspension holds to 9 January 2027; European road contract rates reach 148.9; Bangkok air warehouse backlog spreads into exports; northwest India-Europe heavy-load charge drops to zero for qualifying 20-foot boxes; Suez return may lift North Europe arrivals to 131% of normal.",
     "2026-11-13 | Port Alert, Air Cargo, India Customs, Freight Rates | Spanish terminals clear post-strike backlog; global air demand rises 6% while capacity stays flat; SCMTR export-message cutover starts in Thiruvananthapuram on 16 November; WCI falls 1% to USD 4,389 per 40ft container.",
@@ -29,10 +28,10 @@
     "2026-12-16 | Network, India Ports, Air Cargo, Rail Freight, Port Capacity | ONE announces an April-May 2027 East-West network with Nhava Sheva and Mundra calls; JNPA November throughput reaches 871,075 TEUs, up 30.99%; WorldACD week 49 spot rates reach US$4.22/kg; German rail timetable and IT issues delay Italy services; Hambantota receives the first of nine cranes in a US$108 million capacity plan.",
     "2026-12-17 | India-EU, Gulf Transit, Air Cargo, India Ports, Customs | India and EU sign a free trade agreement in Brussels; two tanker incidents tighten Hormuz watch; China air prices ease; Paradip declares 18.2-metre draft; Chennai permits inter-CFS LCL consolidation.",
     "2026-12-18 | Freight Rates, India Trade, Road Freight, Port Alert, Air Cargo | Drewry WCI rises 6% to US$4,609 and Shanghai-Rotterdam rises 15%; ESL's Mundra-Nhava Sheva-Jeddah-Aqaba service starts 20 December; Indonesia restricts heavy trucks through 5 January; Cyprus dockworkers plan a 24-hour walkout; IATA forecasts 3.1% air-cargo growth for 2027.",
-    "2026-12-21 | Maritime Security, Ocean Network, Carrier Loops, Terminal Tech, Green Shipping | Drone strike hits tanker in Gulf corridor; MSC swaps Felixstowe for Le Havre; MSC adds Nador and Gioia Tauro; Dalian automates Zone 3 terminal; EU clears first Indian ship recycling yards"
+    "2026-12-21 | Maritime Security, Ocean Network, Carrier Loops, Terminal Tech, Green Shipping | Drone strike hits tanker in Gulf corridor; MSC swaps Felixstowe for Le Havre; MSC adds Nador and Gioia Tauro; Dalian automates Zone 3 terminal; EU clears first Indian ship recycling yards",
+    "2026-12-21 | Rail Connectivity, Energy Logistics, Rail Freight, Warehousing | Chennai Port rail discounts; Vadinar LNG offshore transfer; CONCOR Chennai-JN Port rail link; Delhivery Nagpur hub expansion"
   ],
   "prompts": [
-    "2026-11-10 | elevated three-quarter blue-hour terminal rail handoff, eye-level misty trackside signal, shoulder-level customs-hall worker, night stern-quarter container vessel, low diagonal winter cargo apron",
     "2026-11-11 | low diagonal blue-hour cargo-apron worker, rain-wet gate-barrier macro, true overhead customs workflow, high aerial vessel approach, upward-angle quay-crane structure",
     "2026-11-12 | wide dawn industrial harbour, tracking highway truck, high interior cargo warehouse, elevated side-on gantry crane, bridge-wing canal view",
     "2026-11-13 | long-lens port-spreader profile, interior freighter ULD view, shoulder-level customs scanner, water-level vessel stern",
@@ -61,6 +60,7 @@
     "2026-12-16 | dawn maritime-planning office, true aerial port-rail terminal, eye-level air-cargo ULD interior, high three-quarter winter intermodal rail, low-angle quay-crane architecture",
     "2026-12-17 | paired India-EU flags at a container terminal, high-oblique blue-hour tanker aerial, low side-on rain cargo-apron, low waterline bulk-port establishing, elevated diagonal CFS interior",
     "2026-12-18 | rainy container-latch worker detail, sunrise wide port departure, elevated telephoto highway corridor, rain-soaked night terminal, eye-level air-cargo warehouse interior",
-    "2026-12-21 | interior control room, macro detail, low-angle depot, high-angle terminal, human working shot"
+    "2026-12-21 | interior control room, macro detail, low-angle depot, high-angle terminal, human working shot",
+    "2026-12-21 | Telephoto track-level, Elevated maritime offshore, Ground-level terminal perspective, Wide interior perspective"
   ]
 }
