@@ -9,48 +9,39 @@
   },
   "slides": [
     {
-      "chip": "Maritime Security",
-      "headline": "Gulf corridor STS drone strike *heightens tanker risks*",
+      "chip": "Rail Connectivity",
+      "headline": "Chennai Port *cuts rail charges* to draw import cargo",
       "body": [
-        "A drone struck tanker SHT2 22.5 nm south of Al Faw on 20 December at 13:55 hrs. Shippers must review STS transfer protocols and regional routing alerts immediately."
+        "Chennai Port Authority introduced an 80 per cent rail charge discount to capture inland imports. The corridor cuts transit to Far Eastern markets by seven days. Shippers should evaluate routing inland freight via Chennai."
       ],
       "image": "slide_01.jpg",
       "primary_overlay": 0.55
     },
     {
-      "chip": "Ocean Network",
-      "headline": "MSC swaps Felixstowe for Le Havre *on Transatlantic loop*",
+      "chip": "Energy Logistics",
+      "headline": "Deendayal Port starts India first *LNG offshore transhipment*",
       "body": [
-        "MSC revised its Mexico Gulf Express on 21 December 2026, replacing Felixstowe with Le Havre. UK shippers must re-evaluate feeder options to maintain reliable Gulf schedules."
+        "Deendayal Port began deepwater ship-to-ship LNG transfers at Vadinar on 20 December 2026, bypassing shore storage. Following 55.43 million tonnes handled in FY2025-26, energy traders should leverage this direct transhipment capacity."
       ],
       "image": "slide_02.jpg",
-      "primary_overlay": 0.6
-    },
-    {
-      "chip": "Carrier Loops",
-      "headline": "MSC expands Dragon service *across Mediterranean hubs*",
-      "body": [
-        "MSC added Nador West Med and restored Gioia Tauro on its Dragon service on 20 December 2026. Cargo planners should leverage these restored feeder links for West Med transshipments."
-      ],
-      "image": "slide_03.jpg",
-      "primary_overlay": 0.6
-    },
-    {
-      "chip": "Terminal Tech",
-      "headline": "Dalian Zone 3 cuts *stowage planning cycles* drastically",
-      "body": [
-        "Dalian launched Northeast China's first fully automated terminal at Zone 3, deploying eight quay cranes, 24 rail-mounted yard cranes, and 40 driverless trucks. The setup cuts planning to 5 minutes."
-      ],
-      "image": "slide_04.jpg",
       "primary_overlay": 0.55
     },
     {
-      "chip": "Green Shipping",
-      "headline": "EU certifies Indian yards *under ship recycling regulation*",
+      "chip": "Rail Freight",
+      "headline": "CONCOR connects Chennai exports to *JN Port rail*",
       "body": [
-        "The European Commission approved the first Indian recycling yards on December 20, 2026. Fleet operators can now legally route EU-flagged tonnage to compliant Indian yards for sustainable disposal."
+        "CONCOR dispatched 43 export containers from Chennai to Jawaharlal Nehru Port via Bengaluru. With JN Port handling 1.15 million twenty-foot equivalent units (TEUs) by rail, shippers should book this west coast link."
       ],
-      "image": "slide_05.jpg",
+      "image": "slide_03.jpg",
+      "primary_overlay": 0.55
+    },
+    {
+      "chip": "Warehousing",
+      "headline": "Delhivery opens Nagpur hub to *boost sorting capacity*",
+      "body": [
+        "Delhivery launched a 2.35 lakh sq ft facility in Nagpur, expanding sorting capacity by 33 per cent. Utilizing the 701-km expressway to Jawaharlal Nehru Port, supply chain operators should optimize central distribution routes."
+      ],
+      "image": "slide_04.jpg",
       "primary_overlay": 0.55
     }
   ]
