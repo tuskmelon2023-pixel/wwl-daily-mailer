@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-21",
+  "preheader": "Gulf STS drone strike, MSC European network changes, and Dalian terminal automation.",
+  "stories": [
+    {
+      "chip": "Maritime Security",
+      "headline": "Gulf corridor STS drone strike *heightens tanker risks*",
+      "body": "A drone struck tanker SHT2 22.5 nm south of Al Faw on 20 December at 13:55 hrs. Shippers must review STS transfer protocols and regional routing alerts immediately.",
+      "source_name": "Seatrade Maritime News",
+      "source_url": "https://www.seatrade-maritime.com/security/four-vessels-struck-off-iraq-and-in-strait-of-hormuz",
+      "image": "slide_01.jpg"
+    },
+    {
+      "chip": "Ocean Network",
+      "headline": "MSC swaps Felixstowe for Le Havre *on Transatlantic loop*",
+      "body": "MSC revised its Mexico Gulf Express on 21 December 2026, replacing Felixstowe with Le Havre. UK shippers must re-evaluate feeder options to maintain reliable Gulf schedules.",
+      "source_name": "Container News",
+      "source_url": "https://container-news.com/msc-replaces-felixstowe-with-le-havre-on-mexico-gulf-express/",
+      "image": "slide_02.jpg"
+    },
+    {
+      "chip": "Carrier Loops",
+      "headline": "MSC expands Dragon service *across Mediterranean hubs*",
+      "body": "MSC added Nador West Med and restored Gioia Tauro on its Dragon service on 20 December 2026. Cargo planners should leverage these restored feeder links for West Med transshipments.",
+      "source_name": "Container News",
+      "source_url": "https://container-news.com/msc-adds-nador-west-med-and-reinstates-gioia-tauro-on-dragon-service/",
+      "image": "slide_03.jpg"
+    },
+    {
+      "chip": "Terminal Tech",
+      "headline": "Dalian Zone 3 cuts *stowage planning cycles* drastically",
+      "body": "Dalian launched Northeast China's first fully automated terminal at Zone 3, deploying eight quay cranes, 24 rail-mounted yard cranes, and 40 driverless trucks. The setup cuts planning to 5 minutes.",
+      "source_name": "Seatrade Maritime News",
+      "source_url": "https://www.seatrade-maritime.com/ports-logistics/dalian-automated-container-terminal-slashes-stowage-planning-to-5-minutes",
+      "image": "slide_04.jpg"
+    },
+    {
+      "chip": "Green Shipping",
+      "headline": "EU certifies Indian yards *under ship recycling regulation*",
+      "body": "The European Commission approved the first Indian recycling yards on December 20, 2026. Fleet operators can now legally route EU-flagged tonnage to compliant Indian yards for sustainable disposal.",
+      "source_name": "Container News",
+      "source_url": "https://container-news.com/european-commission-approves-first-indian-ship-recycling-facilities/",
+      "image": "slide_05.jpg"
+    }
+  ]
+}
