@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-23",
+  "preheader": "Rhine surcharges, Black Sea insurance, stranded parcels and rail backhaul risk",
+  "stories": [
+    {
+      "chip": "Inland Waterways",
+      "headline": "Low Rhine water lifts Maersk *barge surcharges* to €1,400",
+      "body": "Maersk's surcharge ladder on the Rhine could reach €1,400 per larger box as low water makes barging unviable. Rail and road capacity is limited, so review inland routings and secure alternatives early.",
+      "source_name": "The Loadstar",
+      "source_url": "https://theloadstar.com/concern-grows-that-low-water-on-the-rhine-is-making-barges-unviable",
+      "image": "slide_01.jpg"
+    },
+    {
+      "chip": "Black Sea",
+      "headline": "Black Sea ship strikes lift *insurance and freight* costs",
+      "body": "Strikes on three merchant ships in or near Romanian waters are disrupting Black Sea grain and sunflower oil exports. Insurance and freight costs are rising, so review cover and routings.",
+      "source_name": "FreightWaves",
+      "source_url": "https://www.freightwaves.com/news/wave-of-russian-attacks-on-black-sea-cargo-ships-escalate-trade-crisis",
+      "image": "slide_02.jpg"
+    },
+    {
+      "chip": "Parcels",
+      "headline": "UniUni's effective US exit *strands parcels* at peak season",
+      "body": "UniUni has effectively ceased US operations, leaving more than a million parcels stranded in warehouses with no tracking updates. The shutdown is not yet officially confirmed, so retailers should reroute holiday volume to other carriers.",
+      "source_name": "FreightWaves",
+      "source_url": "https://www.freightwaves.com/news/uniuni-shutdown-strands-1m-parcels-freightwaves-today",
+      "image": "slide_03.jpg"
+    },
+    {
+      "chip": "Rail Policy",
+      "headline": "Senator warns $85 billion rail deal could *squeeze export backhauls*",
+      "body": "A senator tells the US Surface Transportation Board the $85 billion Union Pacific and Norfolk Southern deal could divert transpacific imports and cut empty containers for Pacific Northwest exporters. Exporters should review backhaul exposure.",
+      "source_name": "Seatrade Maritime",
+      "source_url": "https://www.seatrade-maritime.com/containers/up-ns-rail-merger-could-squeeze-transpac-box-backhauls-senator-warns",
+      "image": "slide_04.jpg"
+    },
+    {
+      "chip": "India Rail",
+      "headline": "South Western Railway and IIM Bangalore *study rail freight* growth",
+      "body": "South Western Railway signed an MoU with IIM Bangalore for a freight market study to win cargo and shift road traffic to rail, supporting the 45% rail share target. Shippers should test rail options.",
+      "source_name": "Maritime Gateway",
+      "source_url": "https://www.maritimegateway.com/south-western-railway-partners-with-iim-bangalore-to-identify-new-cargo-markets-and-increase-rail-freight-share/",
+      "image": "slide_05.jpg"
+    }
+  ]
+}
