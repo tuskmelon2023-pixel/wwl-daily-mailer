@@ -1,6 +1,5 @@
 {
   "stories": [
-    "2026-11-12 | Port Fees, Road Freight, Air Cargo, India Rates, Suez Return | US China-linked vessel-fee suspension holds to 9 January 2027; European road contract rates reach 148.9; Bangkok air warehouse backlog spreads into exports; northwest India-Europe heavy-load charge drops to zero for qualifying 20-foot boxes; Suez return may lift North Europe arrivals to 131% of normal.",
     "2026-11-13 | Port Alert, Air Cargo, India Customs, Freight Rates | Spanish terminals clear post-strike backlog; global air demand rises 6% while capacity stays flat; SCMTR export-message cutover starts in Thiruvananthapuram on 16 November; WCI falls 1% to USD 4,389 per 40ft container.",
     "2026-11-16 | Air Cargo, Port Alert, India Trade, Air Cargo, Freight Rates | Shenzhen APEC cargo controls begin with warehouse closure and Guangzhou routing; UK empty returns halt at London Gateway and Felixstowe; India October exports reach US$89.99 billion; US air cargo resumes after the FAA ground stop; WCI falls 1.91% to US$4,305 per 40ft container.",
     "2026-11-17 | India Weather, Port Alert, India Air, India Ports, Air Cargo | Bay of Bengal severe-weather forecast; Le Havre and Rouen 24-hour stoppage; DHL HKG-NMI-LGG service; Chennai three-MoU multimodal plan; United departure-system outage.",
@@ -29,10 +28,10 @@
     "2026-12-18 | Freight Rates, India Trade, Road Freight, Port Alert, Air Cargo | Drewry WCI rises 6% to US$4,609 and Shanghai-Rotterdam rises 15%; ESL's Mundra-Nhava Sheva-Jeddah-Aqaba service starts 20 December; Indonesia restricts heavy trucks through 5 January; Cyprus dockworkers plan a 24-hour walkout; IATA forecasts 3.1% air-cargo growth for 2027.",
     "2026-12-21 | Maritime Security, Ocean Network, Carrier Loops, Terminal Tech, Green Shipping | Drone strike hits tanker in Gulf corridor; MSC swaps Felixstowe for Le Havre; MSC adds Nador and Gioia Tauro; Dalian automates Zone 3 terminal; EU clears first Indian ship recycling yards",
     "2026-12-21 | Rail Connectivity, Energy Logistics, Rail Freight, Warehousing | Chennai Port rail discounts; Vadinar LNG offshore transfer; CONCOR Chennai-JN Port rail link; Delhivery Nagpur hub expansion",
-    "2026-12-23 | Inland Waterways, Black Sea, Parcels, Rail Policy, India Rail | Maersk Rhine barge surcharges rise with low water; Black Sea ship strikes lift insurance and freight costs; UniUni's effective US shutdown strands parcels at peak; senator flags rail merger risk to export backhauls; South Western Railway and IIM Bangalore study rail freight growth"
+    "2026-12-23 | Inland Waterways, Black Sea, Parcels, Rail Policy, India Rail | Maersk Rhine barge surcharges rise with low water; Black Sea ship strikes lift insurance and freight costs; UniUni's effective US shutdown strands parcels at peak; senator flags rail merger risk to export backhauls; South Western Railway and IIM Bangalore study rail freight growth",
+    "2026-12-24 | Freight Rates, Last Mile, Truckload, India Ports, Rail Freight | Asian port congestion absorbs Suez capacity and January rates hold; Gofo offers to redeliver stranded UniUni parcels; US truckload spot rate sets a record as tender rejections climb; Major Indian ports clear the FY26 cargo target; US rail traffic rises 11.3% in the week ending Dec. 19"
   ],
   "prompts": [
-    "2026-11-12 | wide dawn industrial harbour, tracking highway truck, high interior cargo warehouse, elevated side-on gantry crane, bridge-wing canal view",
     "2026-11-13 | long-lens port-spreader profile, interior freighter ULD view, shoulder-level customs scanner, water-level vessel stern",
     "2026-11-16 | low diagonal rain-wet cargo-apron worker, elevated blue-hour empty-container depot, shoulder-height rail-terminal seal inspection, low lateral night freighter interior, macro rain-wet container locking bar",
     "2026-11-17 | sea-level storm breakwater, architectural terminal-lane perspective, elevated freighter cargo-door three-quarter, track-level port-rail switch, terminal-window night gate",
@@ -61,6 +60,7 @@
     "2026-12-18 | rainy container-latch worker detail, sunrise wide port departure, elevated telephoto highway corridor, rain-soaked night terminal, eye-level air-cargo warehouse interior",
     "2026-12-21 | interior control room, macro detail, low-angle depot, high-angle terminal, human working shot",
     "2026-12-21 | Telephoto track-level, Elevated maritime offshore, Ground-level terminal perspective, Wide interior perspective",
-    "2026-12-23 | River aerial, Weather mood, Overhead, Night yard, Wide establishing"
+    "2026-12-23 | River aerial, Weather mood, Overhead, Night yard, Wide establishing",
+    "2026-12-24 | High Aerial, Night Interior, Macro Detail, Overhead Drone, Human Working"
   ]
 }
