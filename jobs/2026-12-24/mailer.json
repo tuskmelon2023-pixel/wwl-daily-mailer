@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-24",
+  "preheader": "Port congestion holds rates, truckload spot hits a record, rail traffic up 11.3%",
+  "stories": [
+    {
+      "chip": "Freight Rates",
+      "headline": "Asian port congestion *absorbs Suez capacity*; January rates hold",
+      "body": "Congestion is slowing vessel rotations and masking a supply and demand imbalance as lines prepare to return to Suez. Carriers are quoting higher January rates, so secure space early.",
+      "source_name": "The Loadstar",
+      "source_url": "https://theloadstar.com/asian-port-congestion-restricts-capacity-released-by-suez-transit-returns/",
+      "image": "slide_01.jpg"
+    },
+    {
+      "chip": "Last Mile",
+      "headline": "Gofo offers to redeliver *stranded UniUni parcels*",
+      "body": "Gofo offers to redeliver parcels held in UniUni facilities, a backlog of more than 1 million parcels. Authorisations were due by 6 p.m. Eastern Time on Wednesday with no delivery commitment, so check your status.",
+      "source_name": "FreightWaves",
+      "source_url": "https://www.freightwaves.com/news/gofo-steps-in-to-rescue-stranded-uniuni-parcels",
+      "image": "slide_02.jpg"
+    },
+    {
+      "chip": "Truckload",
+      "headline": "US truckload spot rate sets *record high* as rejections climb",
+      "body": "The National Truckload Index spot rate reached a record high even as retail diesel prices fell. Tender rejections rose ahead of the holiday, led by flatbed, so secure committed coverage.",
+      "source_name": "FreightWaves",
+      "source_url": "https://www.freightwaves.com/news/nti-hits-5-03",
+      "image": "slide_03.jpg"
+    },
+    {
+      "chip": "India Ports",
+      "headline": "Major Indian ports *clear FY26 target* at 915.17 million tonnes",
+      "body": "Major ports handled 915.17 million tonnes in FY26, above the 904 million tonnes target, per the Ministry of Ports, Shipping and Waterways. Total capacity reached 2,818 million tonnes, so review routing options.",
+      "source_name": "Maritime Gateway",
+      "source_url": "https://www.maritimegateway.com/indias-major-ports-surpass-fy26-cargo-target-with-915-17-million-tonnes-inland-waterways-handle-218-million-tonnes/",
+      "image": "slide_04.jpg"
+    },
+    {
+      "chip": "Rail Freight",
+      "headline": "US rail traffic *rises 11.3%* in week ending Dec. 19",
+      "body": "US railroads gained 11.3% year on year, with carloads up 13.3% and intermodal up 9.8%. Metals, coal and petroleum products led, and year-to-date traffic is up 4.3%, so book rail capacity early.",
+      "source_name": "FreightWaves",
+      "source_url": "https://www.freightwaves.com/news/weekly-us-rail-traffic-jumps-11-3-as-coal-and-metals-surge",
+      "image": "slide_05.jpg"
+    }
+  ]
+}
