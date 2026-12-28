@@ -81,6 +81,7 @@ def main():
                .replace("{{PREHEADER}}", esc(cfg.get("preheader", "Today's logistics developments to check before your next shipment.")))
                .replace("{{UTM_CAMPAIGN}}", "wwl_news_" + day.replace("-", ""))
                .replace("{{PRIVACY_URL}}", cfg.get("privacy_url", DEFAULT_PRIVACY))
+               .replace("{{YEAR}}", str(d.year))
                .replace("{{BASE}}", BASE_URL))
     left = re.findall(r"\{\{[A-Z_]+\}\}", page)
     if left:
