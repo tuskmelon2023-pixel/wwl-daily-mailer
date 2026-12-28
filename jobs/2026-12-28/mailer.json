@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-28",
+  "preheader": "Benapole clearing halt, Gulf tanker alerts, Delhi fog and Punjab air cargo plans",
+  "stories": [
+    {
+      "chip": "Border Alert",
+      "headline": "*Indian trucks stranded* as Benapole suspends clearance",
+      "body": "Benapole clearing agents suspended operations on 27 and 28 December, stranding more than 800 Indian trucks and putting perishables at risk. Confirm status with agents before planning movement from 29 December 2026.",
+      "source_name": "Maritime Gateway",
+      "source_url": "https://maritimegateway.com/india-bangladesh-trade-disrupted-at-petrapole-benapole-border-over-800-trucks-stranded",
+      "image": "slide_01.jpg"
+    },
+    {
+      "chip": "Tanker Risk",
+      "headline": "4 tanker explosions reported in *Gulf maritime corridor*",
+      "body": "Iran's IRGC reported 4 tanker explosions and fires in the Gulf maritime corridor on Dec 26 2026, attributing them to naval mines. Review routing, insurance terms and delivery windows for cargo transiting the corridor.",
+      "source_name": "Business Standard",
+      "source_url": "https://business-standard.com/world-news/iran-reports-4-tanker-explosions-near-strait-of-hormuz-blames-naval-mines-126122600041_1.html",
+      "image": "slide_02.jpg"
+    },
+    {
+      "chip": "Weather Alert",
+      "headline": "Delhi fog forces *70 flight cancellations*; more expected",
+      "body": "Dense fog caused 70 flight cancellations at Delhi airport on Dec 24 2026. IMD expects very dense fog across north India from December 28 to 30, so add buffer to air cargo cut-offs.",
+      "source_name": "Business Standard",
+      "source_url": "https://www.business-standard.com/amp/industry/aviation/dense-fog-disrupts-delhi-airport-operations-70-flights-cancelled-126122401094_1.html",
+      "image": "slide_03.jpg"
+    },
+    {
+      "chip": "Red Sea",
+      "headline": "Air attack hits *fuel vessel* at Ras Isa port",
+      "body": "A vessel unloading fuel at Yemen's Ras Isa port was hit by an air attack on Dec 26 2026. The coalition cited three vessels for lacking permits. Review Red Sea port and crew exposure.",
+      "source_name": "Business Standard",
+      "source_url": "https://business-standard.com/amp/world-news/fuel-vessel-struck-at-yemen-s-ras-isa-port-amid-ongoing-houthi-conflict-126122600058_1.html",
+      "image": "slide_04.jpg"
+    },
+    {
+      "chip": "Air Hubs",
+      "headline": "Punjab proposes *air cargo hubs* at Mohali, Amritsar",
+      "body": "A proposal announced on December 28, 2026 would add air cargo hubs at Mohali and Amritsar for perishable farm exports. Mohali has no international cargo today, so track progress before committing capacity.",
+      "source_name": "Maritime Gateway",
+      "source_url": "https://maritimegateway.com/sukhbir-badal-proposes-air-cargo-hubs-at-mohali-and-amritsar-to-expand-punjabs-farm-exports",
+      "image": "slide_05.jpg"
+    }
+  ]
+}
