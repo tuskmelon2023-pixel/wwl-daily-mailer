@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-28",
+  "brand": {
+    "chip_bg": "#2E3191",
+    "chip_text": "#FFFFFF",
+    "accent": "#2E3191",
+    "highlight_color": "#E88024",
+    "logo_width": 180
+  },
+  "slides": [
+    {
+      "chip": "Border Alert",
+      "headline": "*Indian trucks stranded* as Benapole suspends clearance",
+      "body": [
+        "Benapole clearing agents suspended operations on 27 and 28 December, stranding more than 800 Indian trucks and putting perishables at risk. Confirm status with agents before planning movement from 29 December 2026."
+      ],
+      "image": "slide_01.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Tanker Risk",
+      "headline": "4 tanker explosions reported in *Gulf maritime corridor*",
+      "body": [
+        "Iran's IRGC reported 4 tanker explosions and fires in the Gulf maritime corridor on Dec 26 2026, attributing them to naval mines. Review routing, insurance terms and delivery windows for cargo transiting the corridor."
+      ],
+      "image": "slide_02.jpg",
+      "primary_overlay": 0.55
+    },
+    {
+      "chip": "Weather Alert",
+      "headline": "Delhi fog forces *70 flight cancellations*; more expected",
+      "body": [
+        "Dense fog caused 70 flight cancellations at Delhi airport on Dec 24 2026. IMD expects very dense fog across north India from December 28 to 30, so add buffer to air cargo cut-offs."
+      ],
+      "image": "slide_03.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Red Sea",
+      "headline": "Air attack hits *fuel vessel* at Ras Isa port",
+      "body": [
+        "A vessel unloading fuel at Yemen's Ras Isa port was hit by an air attack on Dec 26 2026. The coalition cited three vessels for lacking permits. Review Red Sea port and crew exposure."
+      ],
+      "image": "slide_04.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Air Hubs",
+      "headline": "Punjab proposes *air cargo hubs* at Mohali, Amritsar",
+      "body": [
+        "A proposal announced on December 28, 2026 would add air cargo hubs at Mohali and Amritsar for perishable farm exports. Mohali has no international cargo today, so track progress before committing capacity."
+      ],
+      "image": "slide_05.jpg",
+      "primary_overlay": 0.6
+    }
+  ]
+}
