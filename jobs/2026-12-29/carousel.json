@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-29",
+  "brand": {
+    "chip_bg": "#2E3191",
+    "chip_text": "#FFFFFF",
+    "accent": "#2E3191",
+    "highlight_color": "#E88024",
+    "logo_width": 180
+  },
+  "slides": [
+    {
+      "chip": "Export Policy",
+      "headline": "LIFT freight cap rises to *40 per cent* for MSEs",
+      "body": [
+        "The DGFT raised LIFT freight reimbursement for micro and small enterprises from 30 per cent to 40 per cent of eligible freight cost. Medium firms stay at 30 per cent. Revisit export costing models."
+      ],
+      "image": "slide_01.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Air Cargo",
+      "headline": "DHL adds dedicated *Kenya-Europe* air capacity for perishables",
+      "body": [
+        "DHL Global Forwarding is contracting its in-house cargo airline for dedicated aircraft on a new East Africa to Europe perishables service, aimed at Kenyan flower exports before Valentine's Day. Shippers should secure allocations promptly."
+      ],
+      "image": "slide_02.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Cost Outlook",
+      "headline": "CFOs now rank *freight costs* as a top margin threat",
+      "body": [
+        "A median 4% price rise is planned for 2027 as CFOs see freight, fuel and energy replacing tariffs as the top worry. With 77% of forwarder respondents facing surprise surcharges, audit your exposure."
+      ],
+      "image": "slide_03.jpg",
+      "primary_overlay": 0.55
+    },
+    {
+      "chip": "Parcel Risk",
+      "headline": "Suit alleges UniUni and Gofo *divided parcel markets*",
+      "body": [
+        "An investor lawsuit filed in California federal court alleges UniUni and Gofo agreed to split US and Canadian last-mile markets. Gofo says the claims are without merit. Review carrier concentration and contingency options."
+      ],
+      "image": "slide_04.jpg",
+      "primary_overlay": 0.55
+    },
+    {
+      "chip": "India Ports",
+      "headline": "Vadhvan Port links could *strengthen Nashik's* export role",
+      "body": [
+        "Maharashtra's Marketing Minister said on 27 December that Vadhvan Port links could strengthen Nashik's industrial base. The ₹76,200 crore port targets first berth by March 2029. Include it in long-range network planning."
+      ],
+      "image": "slide_05.jpg",
+      "primary_overlay": 0.6
+    }
+  ]
+}
