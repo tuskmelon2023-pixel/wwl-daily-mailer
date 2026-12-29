@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-29",
+  "preheader": "LIFT cap to 40 per cent, Kenya-Europe air capacity, freight costs top CFO worries",
+  "stories": [
+    {
+      "chip": "Export Policy",
+      "headline": "LIFT freight cap rises to *40 per cent* for MSEs",
+      "body": "The DGFT raised LIFT freight reimbursement for micro and small enterprises from 30 per cent to 40 per cent of eligible freight cost. Medium firms stay at 30 per cent. Revisit export costing models.",
+      "source_name": "Business Standard",
+      "source_url": "https://business-standard.com/amp/economy/news/govt-enhances-freight-reimbursement-limit-for-mses-to-40-under-lift-126122801406_1.html",
+      "image": "slide_01.jpg"
+    },
+    {
+      "chip": "Air Cargo",
+      "headline": "DHL adds dedicated *Kenya-Europe* air capacity for perishables",
+      "body": "DHL Global Forwarding is contracting its in-house cargo airline for dedicated aircraft on a new East Africa to Europe perishables service, aimed at Kenyan flower exports before Valentine's Day. Shippers should secure allocations promptly.",
+      "source_name": "FreightWaves",
+      "source_url": "https://www.freightwaves.com/news/dhl-forwarder-adds-dedicated-africa-europe-air-freight-connection",
+      "image": "slide_02.jpg"
+    },
+    {
+      "chip": "Cost Outlook",
+      "headline": "CFOs now rank *freight costs* as a top margin threat",
+      "body": "A median 4% price rise is planned for 2027 as CFOs see freight, fuel and energy replacing tariffs as the top worry. With 77% of forwarder respondents facing surprise surcharges, audit your exposure.",
+      "source_name": "FreightWaves",
+      "source_url": "https://www.freightwaves.com/news/freight-costs-are-now-a-top-margin-threat-cfos-plan-to-raise-prices-by-4-in-2027",
+      "image": "slide_03.jpg"
+    },
+    {
+      "chip": "Parcel Risk",
+      "headline": "Suit alleges UniUni and Gofo *divided parcel markets*",
+      "body": "An investor lawsuit filed in California federal court alleges UniUni and Gofo agreed to split US and Canadian last-mile markets. Gofo says the claims are without merit. Review carrier concentration and contingency options.",
+      "source_name": "FreightWaves",
+      "source_url": "https://www.freightwaves.com/news/failed-parcel-carrier-uniuni-schemed-with-gofo-to-curb-competition-suit-claims",
+      "image": "slide_04.jpg"
+    },
+    {
+      "chip": "India Ports",
+      "headline": "Vadhvan Port links could *strengthen Nashik's* export role",
+      "body": "Maharashtra's Marketing Minister said on 27 December that Vadhvan Port links could strengthen Nashik's industrial base. The ₹76,200 crore port targets first berth by March 2029. Include it in long-range network planning.",
+      "source_name": "Maritime Gateway",
+      "source_url": "https://www.maritimegateway.com/vadhvan-port-connectivity-could-strengthen-nashiks-position-as-a-manufacturing-and-export-hub/",
+      "image": "slide_05.jpg"
+    }
+  ]
+}
