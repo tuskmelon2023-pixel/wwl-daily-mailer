@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-30",
+  "brand": {
+    "chip_bg": "#2E3191",
+    "chip_text": "#FFFFFF",
+    "accent": "#2E3191",
+    "highlight_color": "#E88024",
+    "logo_width": 180
+  },
+  "slides": [
+    {
+      "chip": "Parcel Networks",
+      "headline": "UPS gains court access to *stranded UniUni parcels*",
+      "body": [
+        "A federal judge gave UPS temporary access to shuttered UniUni sortation sites to recover approximately 170,000 mailers, many holding prescription medicines. UPS seeks more than $75,000 in damages. Shippers should audit parcels still in transit."
+      ],
+      "image": "slide_01.jpg",
+      "primary_overlay": 0.55
+    },
+    {
+      "chip": "Rail Alert",
+      "headline": "Houston highway reopens after *Union Pacific derailment*",
+      "body": [
+        "Twenty-one Union Pacific railcars derailed east of Houston, leaving cars dangling over a highway. The road reopened Tuesday morning after the trestle was cleared, with no injuries and empty cars. Shippers should confirm schedules."
+      ],
+      "image": "slide_02.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Nepal Transit",
+      "headline": "Hind Terminals sends *90 containers* to Nepal by rail",
+      "body": [
+        "Hind Terminals sent a dedicated train with 90 containers for PIL from Kolkata port to Birgunj inland depot in Nepal. It covers one rake with no recurring timetable. Shippers should confirm next departures."
+      ],
+      "image": "slide_03.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "India Rail",
+      "headline": "CONCOR starts *double-stack exports* from Jodhpur to Mundra",
+      "body": [
+        "CONCOR ran its first double-stack export train from Salawas, Jodhpur to Mundra Port on 25 December. Frequency was not specified. Exporters should time terminal acceptance and rail departure against the Mundra cargo cut-off."
+      ],
+      "image": "slide_04.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Air Cargo",
+      "headline": "FAA fines 21 Air as Amazon *suspends contract*",
+      "body": [
+        "The FAA fined freighter operator 21 Air over lax drug and alcohol testing. Amazon Air suspended its contract during the NTSB investigation, but 21 Air still flies for DHL Express and Cargojet. Review capacity plans."
+      ],
+      "image": "slide_05.jpg",
+      "primary_overlay": 0.55
+    }
+  ]
+}
