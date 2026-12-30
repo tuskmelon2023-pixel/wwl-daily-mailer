@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-30",
+  "preheader": "UPS parcel recovery, Houston rail reopens, new rail links, 21 Air fine",
+  "stories": [
+    {
+      "chip": "Parcel Networks",
+      "headline": "UPS gains court access to *stranded UniUni parcels*",
+      "body": "A federal judge gave UPS temporary access to shuttered UniUni sortation sites to recover approximately 170,000 mailers, many holding prescription medicines. UPS seeks more than $75,000 in damages. Shippers should audit parcels still in transit.",
+      "source_name": "FreightWaves",
+      "source_url": "https://www.freightwaves.com/news/ups-seeks-court-order-to-recover-170k-stranded-parcels-from-uniuni",
+      "image": "slide_01.jpg"
+    },
+    {
+      "chip": "Rail Alert",
+      "headline": "Houston highway reopens after *Union Pacific derailment*",
+      "body": "Twenty-one Union Pacific railcars derailed east of Houston, leaving cars dangling over a highway. The road reopened Tuesday morning after the trestle was cleared, with no injuries and empty cars. Shippers should confirm schedules.",
+      "source_name": "FreightWaves",
+      "source_url": "https://www.freightwaves.com/news/union-pacific-train-derailment-shuts-houston-highway",
+      "image": "slide_02.jpg"
+    },
+    {
+      "chip": "Nepal Transit",
+      "headline": "Hind Terminals sends *90 containers* to Nepal by rail",
+      "body": "Hind Terminals sent a dedicated train with 90 containers for PIL from Kolkata port to Birgunj inland depot in Nepal. It covers one rake with no recurring timetable. Shippers should confirm next departures.",
+      "source_name": "Maritime Gateway",
+      "source_url": "https://www.maritimegateway.com/hind-terminals-sends-90-nepal-bound-containers-by-rail-from-kolkata-to-birgunj/",
+      "image": "slide_03.jpg"
+    },
+    {
+      "chip": "India Rail",
+      "headline": "CONCOR starts *double-stack exports* from Jodhpur to Mundra",
+      "body": "CONCOR ran its first double-stack export train from Salawas, Jodhpur to Mundra Port on 25 December. Frequency was not specified. Exporters should time terminal acceptance and rail departure against the Mundra cargo cut-off.",
+      "source_name": "Maritime Gateway",
+      "source_url": "https://www.maritimegateway.com/concor-starts-double-stack-export-trains-from-jodhpurs-salawas-terminal-to-mundra/",
+      "image": "slide_04.jpg"
+    },
+    {
+      "chip": "Air Cargo",
+      "headline": "FAA fines 21 Air as Amazon *suspends contract*",
+      "body": "The FAA fined freighter operator 21 Air over lax drug and alcohol testing. Amazon Air suspended its contract during the NTSB investigation, but 21 Air still flies for DHL Express and Cargojet. Review capacity plans.",
+      "source_name": "FreightWaves",
+      "source_url": "https://www.freightwaves.com/news/faa-fines-freighter-operator-21-air-for-lax-drug-and-alcohol-testing",
+      "image": "slide_05.jpg"
+    }
+  ]
+}
