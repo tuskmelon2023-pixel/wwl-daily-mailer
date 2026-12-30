@@ -1,6 +1,5 @@
 {
   "stories": [
-    "2026-11-17 | India Weather, Port Alert, India Air, India Ports, Air Cargo | Bay of Bengal severe-weather forecast; Le Havre and Rouen 24-hour stoppage; DHL HKG-NMI-LGG service; Chennai three-MoU multimodal plan; United departure-system outage.",
     "2026-11-18 | Gulf Transit, Air Cargo, Air Systems, Freight Rates, India Rail | Hormuz commodity-vessel transits drop to five Saturday and none Sunday; China-North America air rates rise 16%; FAA pauses router rollout after the ground stop; Asia-US ocean rates increase; CONCOR assesses Nashik rail links to JNPA and Mumbai Port.",
     "2026-11-19 | India Ports, Port Alert, Rail Alert, Air Cargo, India Rail | Mundra and Nhava Sheva yard delays combine with Colombo transfer backlog; LA-LB security-worker talks stall before the 21 November deadline; Italy rail action is scheduled from 20 to 21 November; global air pricing rises 2%; DP World launches a scheduled NCR-Mundra rail service.",
     "2026-11-20 | Port Alert, Freight Rates, India Air, Rail Freight, India Ports | Durban adds Berth 102 and Pier 1 crane capacity; Transpacific rates rise 3% on the West Coast and 1% on the East Coast; Kochi opens transfer-cargo hold area; WDFC sets 441-train record; Gateway Distriparks wins JNPA common rail-yard contract.",
@@ -29,10 +28,10 @@
     "2026-12-23 | Inland Waterways, Black Sea, Parcels, Rail Policy, India Rail | Maersk Rhine barge surcharges rise with low water; Black Sea ship strikes lift insurance and freight costs; UniUni's effective US shutdown strands parcels at peak; senator flags rail merger risk to export backhauls; South Western Railway and IIM Bangalore study rail freight growth",
     "2026-12-24 | Freight Rates, Last Mile, Truckload, India Ports, Rail Freight | Asian port congestion absorbs Suez capacity and January rates hold; Gofo offers to redeliver stranded UniUni parcels; US truckload spot rate sets a record as tender rejections climb; Major Indian ports clear the FY26 cargo target; US rail traffic rises 11.3% in the week ending Dec. 19",
     "2026-12-28 | Border Alert, Tanker Risk, Weather Alert, Red Sea, Air Hubs | Benapole clearing suspension strands Indian trucks; tanker explosions reported in Gulf maritime corridor; Delhi fog cancels flights with more forecast; fuel vessel hit at Ras Isa port; Punjab proposes Mohali and Amritsar air cargo hubs",
-    "2026-12-29 | Export Policy, Air Cargo, Cost Outlook, Parcel Risk, India Ports | LIFT freight reimbursement cap rises to 40 per cent for micro and small exporters; DHL adds dedicated Kenya-Europe perishables air capacity; CFO survey puts freight costs among top margin threats; investor suit alleges UniUni and Gofo split parcel markets; Vadhvan Port links could lift Nashik's export role"
+    "2026-12-29 | Export Policy, Air Cargo, Cost Outlook, Parcel Risk, India Ports | LIFT freight reimbursement cap rises to 40 per cent for micro and small exporters; DHL adds dedicated Kenya-Europe perishables air capacity; CFO survey puts freight costs among top margin threats; investor suit alleges UniUni and Gofo split parcel markets; Vadhvan Port links could lift Nashik's export role",
+    "2026-12-30 | Parcel Networks, Rail Alert, Nepal Transit, India Rail, Air Cargo | UPS gains court access to stranded UniUni parcels; Union Pacific derailment near Houston clears and highway reopens; Hind Terminals runs 90 containers from Kolkata to Birgunj; CONCOR starts double-stack exports from Jodhpur to Mundra; FAA fines 21 Air and Amazon suspends its contract"
   ],
   "prompts": [
-    "2026-11-17 | sea-level storm breakwater, architectural terminal-lane perspective, elevated freighter cargo-door three-quarter, track-level port-rail switch, terminal-window night gate",
     "2026-11-18 | high-oblique Gulf tanker approach, low lateral night cargo-apron loader, shoulder-height airport systems room, upward-angle quay-crane structure, track-level inland container train",
     "2026-11-19 | telephoto monsoon terminal shoreline, blue-hour terminal security gate, low lateral pre-dawn intermodal yard, true overhead air-cargo warehouse, elevated sunrise inland rail terminal",
     "2026-11-20 | eye-level post-rain terminal worker scene, macro container-deck lashing detail, rear airport-cargo transfer corridor, elevated three-quarter double-stack freight train, low trackside rail-yard gantry",
@@ -61,6 +60,7 @@
     "2026-12-23 | River aerial, Weather mood, Overhead, Night yard, Wide establishing",
     "2026-12-24 | High Aerial, Night Interior, Macro Detail, Overhead Drone, Human Working",
     "2026-12-28 | Telephoto Compression, Coastal Dusk, Elevated Fog, Ground-Level Dockside, One-Point Perspective",
-    "2026-12-29 | Workbench Close-Up, Cool-Chain Interior, Cab Perspective, Parcel Hub Row, Low Aerial Corridor"
+    "2026-12-29 | Workbench Close-Up, Cool-Chain Interior, Cab Perspective, Parcel Hub Row, Low Aerial Corridor",
+    "2026-12-30 | Empty Hall Mid-Shot, Underpass View, Elevated Depot View, Low-Angle Trackside, Apron Blue Hour"
   ]
 }
