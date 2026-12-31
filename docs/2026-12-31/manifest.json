@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "mailer_html": "https://tuskmelon2023-pixel.github.io/wwl-daily-mailer/2026-12-31/mailer.html",
+  "pdf": "https://tuskmelon2023-pixel.github.io/wwl-daily-mailer/2026-12-31/carousel/WWL_Daily_Logistics_News_Carousel.pdf",
+  "slides": [
+    "https://tuskmelon2023-pixel.github.io/wwl-daily-mailer/2026-12-31/carousel/Slide_01.jpg",
+    "https://tuskmelon2023-pixel.github.io/wwl-daily-mailer/2026-12-31/carousel/Slide_02.jpg",
+    "https://tuskmelon2023-pixel.github.io/wwl-daily-mailer/2026-12-31/carousel/Slide_03.jpg",
+    "https://tuskmelon2023-pixel.github.io/wwl-daily-mailer/2026-12-31/carousel/Slide_04.jpg",
+    "https://tuskmelon2023-pixel.github.io/wwl-daily-mailer/2026-12-31/carousel/Slide_05.jpg"
+  ],
+  "commit": "e7432f694407c0a05ae1e762819624c3bfb56103"
+}
