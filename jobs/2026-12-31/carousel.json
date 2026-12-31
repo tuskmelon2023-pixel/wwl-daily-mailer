@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-31",
+  "brand": {
+    "chip_bg": "#2E3191",
+    "chip_text": "#FFFFFF",
+    "accent": "#2E3191",
+    "highlight_color": "#E88024",
+    "logo_width": 180
+  },
+  "slides": [
+    {
+      "chip": "Reefer Capacity",
+      "headline": "*Reefer rejections* outrun vans at 23.93%",
+      "body": [
+        "SONAR's national reefer rejection index reached 23.93% against 14.05% for vans, the widest year-end gap in years. Higher spot rates are not drawing trucks back, so lock in reefer coverage early."
+      ],
+      "image": "slide_01.jpg",
+      "primary_overlay": 0.55
+    },
+    {
+      "chip": "India Waterways",
+      "headline": "Jalvahak support now open to *vessel operators*",
+      "body": [
+        "Vessel operators can now claim Jalvahak support beside cargo owners, confirmed 29 December: 35% of eligible costs over 200 km on National Waterways 1, 2 and 16. Agree one claimant per consignment."
+      ],
+      "image": "slide_02.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Panama Ports",
+      "headline": "SSA Colon terminal passes *3 million TEUs*",
+      "body": [
+        "SSA Marine's MIT terminal in Colon handled 3 million TEUs as of early December, a first, from nearly 1,700 vessel calls versus 2.8 million in 2025. Factor this capacity into Panama routing plans."
+      ],
+      "image": "slide_03.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Rail Freight",
+      "headline": "*US rail traffic* rises 6.1%, led by intermodal",
+      "body": [
+        "US railroads moved 6.1% more traffic than a year earlier in the week ending December 26, with container and trailer units up 11.8% and carloads down 0.02%. Plan intermodal capacity early."
+      ],
+      "image": "slide_04.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Workforce Cuts",
+      "headline": "Logistics layoffs reach *1,747 employees* across nine firms",
+      "body": [
+        "WARN filings and published reports show workforce cuts affecting 1,747 employees across nine companies, including Saddle Creek Logistics, tied to closures, consolidation and restructuring. Review partner exposure and confirm service continuity."
+      ],
+      "image": "slide_05.jpg",
+      "primary_overlay": 0.55
+    }
+  ]
+}
