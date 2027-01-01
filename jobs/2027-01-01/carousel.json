@@ -1,0 +1,48 @@
+{
+  "date": "2027-01-01",
+  "brand": {
+    "chip_bg": "#2E3191",
+    "chip_text": "#FFFFFF",
+    "accent": "#2E3191",
+    "highlight_color": "#E88024",
+    "logo_width": 180
+  },
+  "slides": [
+    {
+      "chip": "Import Duties",
+      "headline": "India's *duty cuts* reach UK, EFTA, Australia, New Zealand",
+      "body": [
+        "Duty cuts under India's deals with the UK, EFTA, New Zealand and Australia apply from 1 January 2027. UK chocolate falls to 21.4 per cent from 25.8 per cent. Reprice landed costs now."
+      ],
+      "image": "slide_01.jpg",
+      "primary_overlay": 0.6
+    },
+    {
+      "chip": "Customs",
+      "headline": "Customs moves *vessel clearance* to ICEGATE, drops bond",
+      "body": [
+        "Circular 58/2026-Customs directs that vessel port clearance be issued only through ICEGATE. It caps documents collected for other agencies at three and removes a 2015 bond requirement. Update agent and vessel filing workflows."
+      ],
+      "image": "slide_02.jpg",
+      "primary_overlay": 0.55
+    },
+    {
+      "chip": "India Ports",
+      "headline": "Paradip Port handles *436,188 tonnes* of gasoline this year",
+      "body": [
+        "Paradip Port Authority reports 436,188 tonnes of gasoline handled so far this financial year. The interim count does not split coastal from overseas movements, so use it as a volume marker only."
+      ],
+      "image": "slide_03.jpg",
+      "primary_overlay": 0.55
+    },
+    {
+      "chip": "Air Cargo",
+      "headline": "Air India launches *Event Logistics* for domestic cargo",
+      "body": [
+        "Air India has introduced a dedicated domestic cargo product for sporting events, entertainment productions and large gatherings. It moves equipment, infrastructure and merchandise between cities and venues. Planners should assess it for upcoming events."
+      ],
+      "image": "slide_04.jpg",
+      "primary_overlay": 0.6
+    }
+  ]
+}
