@@ -1,0 +1,38 @@
+{
+  "date": "2027-01-01",
+  "preheader": "Duty cuts from 1 January, ICEGATE-only vessel clearance and a new Air India product",
+  "stories": [
+    {
+      "chip": "Import Duties",
+      "headline": "India's *duty cuts* reach UK, EFTA, Australia, New Zealand",
+      "body": "Duty cuts under India's deals with the UK, EFTA, New Zealand and Australia apply from 1 January 2027. UK chocolate falls to 21.4 per cent from 25.8 per cent. Reprice landed costs now.",
+      "source_name": "Business Standard",
+      "source_url": "https://www.business-standard.com/economy/news/fresh-import-duty-cuts-take-effect-from-jan-1-under-four-trade-deals-126123101138_1.html",
+      "image": "slide_01.jpg"
+    },
+    {
+      "chip": "Customs",
+      "headline": "Customs moves *vessel clearance* to ICEGATE, drops bond",
+      "body": "Circular 58/2026-Customs directs that vessel port clearance be issued only through ICEGATE. It caps documents collected for other agencies at three and removes a 2015 bond requirement. Update agent and vessel filing workflows.",
+      "source_name": "Maritime Gateway",
+      "source_url": "https://maritimegateway.com/customs-moves-vessel-departure-clearance-to-icegate-and-drops-continuity-bond",
+      "image": "slide_02.jpg"
+    },
+    {
+      "chip": "India Ports",
+      "headline": "Paradip Port handles *436,188 tonnes* of gasoline this year",
+      "body": "Paradip Port Authority reports 436,188 tonnes of gasoline handled so far this financial year. The interim count does not split coastal from overseas movements, so use it as a volume marker only.",
+      "source_name": "Maritime Gateway",
+      "source_url": "https://www.maritimegateway.com/paradip-port-adds-436188-tonnes-of-gasoline-to-its-cargo-mix-in-2026-27/",
+      "image": "slide_03.jpg"
+    },
+    {
+      "chip": "Air Cargo",
+      "headline": "Air India launches *Event Logistics* for domestic cargo",
+      "body": "Air India has introduced a dedicated domestic cargo product for sporting events, entertainment productions and large gatherings. It moves equipment, infrastructure and merchandise between cities and venues. Planners should assess it for upcoming events.",
+      "source_name": "STAT Times",
+      "source_url": "https://stattimes.com/air-cargo/air-india-adds-event-logistics-to-its-domestic-cargo-portfolio-12968754",
+      "image": "slide_04.jpg"
+    }
+  ]
+}
